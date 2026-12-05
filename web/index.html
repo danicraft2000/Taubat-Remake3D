@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taubaté 3D — Monumentos e edifícios reais</title>
+  <meta name="description" content="Reconstrução digital georreferenciada de monumentos e edifícios reais de Taubaté (SP), explorável em 3D no navegador." />
+  <script>window.CESIUM_BASE_URL = './cesium/';</script>
+</head>
+<body>
+  <div id="app">
+    <div id="view3d" class="view"></div>
+    <div id="viewmap" class="view hidden"></div>
+
+    <header id="topbar">
+      <div class="brand">
+        <strong>Taubaté 3D</strong>
+        <span>monumentos e edifícios reais, georreferenciados</span>
+      </div>
+      <nav class="modes" role="tablist">
+        <button id="btn-3d" class="on" role="tab" aria-selected="true">Explorar 3D</button>
+        <button id="btn-map" role="tab" aria-selected="false">Mapa</button>
+      </nav>
+    </header>
+
+    <aside id="panel">
+      <div class="panel-head">
+        <input id="search" type="search" placeholder="Buscar monumento…" autocomplete="off" />
+        <button id="panel-toggle" title="Recolher lista" aria-label="Recolher lista">‹</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="legend"><span class="badge confirmada">confirmada</span><span class="badge provisoria">provisória</span><span class="badge pendente">pendente</span></p>
+    </aside>
+
+    <section id="info" class="hidden" aria-live="polite"></section>
+
+    <footer id="controls">
+      <div class="group time">
+        <label for="time">Hora</label>
+        <input id="time" type="range" min="0" max="24" step="0.05" value="10.5" />
+        <output id="time-out">10:30</output>
+        <button id="btn-night" title="Alternar dia/noite">☾</button>
+      </div>
+      <div class="group">
+        <label for="nav">Navegação</label>
+        <select id="nav">
+          <option value="orbit">Órbita (mouse)</option>
+          <option value="walk">Caminhar (WASD)</option>
+        </select>
+      </div>
+      <div class="group">
+        <label for="quality">Qualidade</label>
+        <select id="quality">
+          <option value="auto">Automática</option>
+          <option value="baixa">Baixa</option>
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+        </select>
+      </div>
+      <button id="btn-help" title="Ajuda e créditos">?</button>
+      <span id="stats"></span>
+    </footer>
+
+    <canvas id="minimap" width="280" height="160" title="Clique para ir até o ponto"></canvas>
+
+    <div id="help" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-body">
+        <h2>Como explorar</h2>
+        <ul>
+          <li><b>Órbita:</b> arraste para girar, botão direito (ou dois dedos) para mover, roda para aproximar.</li>
+          <li><b>Caminhar:</b> clique na cena para capturar o mouse; <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> movem, <kbd>Shift</kbd> corre, <kbd>Esc</kbd> solta.</li>
+          <li>Clique num monumento (lista, rótulo ou minimapa) para ir até ele e ver a ficha.</li>
+          <li><b>Mapa:</b> relevo e mapa base gerados dos mesmos dados; clique num marcador para a ficha e para abrir em 3D.</li>
+        </ul>
+        <h2>Fidelidade</h2>
+        <p>Cada monumento está na posição do seu objeto no OpenStreetMap (ou do registro indicado na ficha). Partes sem fotografia
+          (laterais, fundos, alturas) estão listadas como <em>estimadas</em> na ficha. Edifícios vizinhos sem altura no OSM, árvores
+          e postes de ruas sem cadastro também são estimados. Não há pessoas nem veículos na cena.</p>
+        <h2>Créditos</h2>
+        <p id="credits"></p>
+        <button id="help-close">Fechar</button>
+      </div>
+    </div>
+
+    <div id="loading"><div class="bar"><i></i></div><p>Carregando Taubaté…</p></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+{
+ "catedral-sao-francisco-das-chagas": {
+  "id": "catedral-sao-francisco-das-chagas",
+  "arquivo": "models/catedral-sao-francisco-das-chagas.gltf",
+  "triangulos": 25620,
+  "arquivo_lod1": "models/catedral-sao-francisco-das-chagas.lod1.gltf",
+  "triangulos_lod1": 6136,
+  "bbox": [
+   [
+    -22.3,
+    -25.77,
+    -1.29
+   ],
+   [
+    25.22,
+    27.52,
+    30.5
+   ]
+  ],
+  "modulo": "catedral",
+  "partes_estimadas": [
+   "lateral direita, anexo da sacristia e fundos (sem foto): mesma linguagem da lateral fotografada",
+   "alturas (nave ~12,8 m, torres ~20,5 m até a cornija, ~30 m até a cruz) obtidas por proporção na foto",
+   "planta regularizada: nave 18,7 x 40 m + capela-mor 15,8 x 12,5 m inscritas no contorno OSM",
+   "interior não modelado; vitrais representados por vidro colorido"
+  ],
+  "fontes": [
+   "contorno OSM w679362332",
+   "foto do usuário (fachada e lateral esquerda)"
+  ],
+  "local_x_m": -0.1,
+  "local_y_m": 1.24,
+  "altitude_m": 582.9,
+  "azimute_fachada": 36.1
+ },
+ "santuario-santa-teresinha": {
+  "id": "santuario-santa-teresinha",
+  "arquivo": "models/santuario-santa-teresinha.gltf",
+  "triangulos": 27346,
+  "arquivo_lod1": "models/santuario-santa-teresinha.lod1.gltf",
+  "triangulos_lod1": 4583,
+  "bbox": [
+   [
+    -22.04,
+    -20.71,
+    -1.52
+   ],
+   [
+    19.22,
+    22.61,
+    44.3
+   ]
+  ],
+  "modulo": "santa_teresinha",
+  "partes_estimadas": [
+   "lateral direita e fundos (sem foto): repetição da lateral esquerda fotografada",
+   "alturas (naves 8,5/14 m, torre 30 m, flecha ~42 m) estimadas por proporção na foto",
+   "planta regularizada em retângulo (aresta frontal oblíqua no OSM)",
+   "coberturas das naves (ocultas na foto): duas águas na nave central e meia-água nas laterais"
+  ],
+  "fontes": [
+   "contorno OSM w472390099",
+   "foto do usuário (fachada e lateral esquerda)"
+  ],
+  "local_x_m": -501.17,
+  "local_y_m": -569.36,
+  "altitude_m": 588.0,
+  "azimute_fachada": 317.3
+ },
+ "convento-santa-clara": {
+  "id": "convento-santa-clara",
+  "arquivo": "models/convento-santa-clara.gltf",
+  "triangulos": 20490,
+  "arquivo_lod1": "models/convento-santa-clara.lod1.gltf",
+  "triangulos_lod1": 3090,
+  "bbox": [
+   [
+    -19.18,
+    -26.53,
+    -1.49
+   ],
+   [
+    19.63,
+    25.78,
+    12.65
+   ]
+  ],
+  "modulo": "santa_clara",
+  "partes_estimadas": [
+   "laterais e fundos da igreja (não visíveis na foto): paredes caiadas com janelas regulares",
+   "alturas (arcada ~2,8 m, cornija ~6,4 m, frontão ~11 m) por proporção na foto aérea",
+   "alas do convento são representadas pelos edifícios vizinhos do OSM (volumetria genérica)"
+  ],
+  "fontes": [
+   "contorno OSM w1148080882",
+   "foto aérea do usuário (fachada)"
+  ],
+  "local_x_m": 454.85,
+  "local_y_m": 672.06,
+  "altitude_m": 580.6,
+  "azimute_fachada": 206.8
+ },
+ "mercado-municipal": {
+  "id": "mercado-municipal",
+  "arquivo": "models/mercado-municipal.gltf",
+  "triangulos": 11714,
+  "arquivo_lod1": "models/mercado-municipal.lod1.gltf",
+  "triangulos_lod1": 1276,
+  "bbox": [
+   [
+    -49.44,
+    -74.21,
+    -2.15
+   ],
+   [
+    55.44,
+    77.85,
+    14.71
+   ]
+  ],
+  "modulo": "mercado",
+  "partes_estimadas": [
+   "posição do bloco art déco ao longo da frente da praça (centro do letreiro no meio da frente OSM)",
+   "alturas da cobertura (11 a 15,5 m) e sentido do escalonamento: estimados a partir da foto",
+   "fachadas para as ruas laterais e fundos (sem foto)",
+   "bancas internas: disposição ilustrativa"
+  ],
+  "fontes": [
+   "contorno OSM w472390109",
+   "fotos do usuário (fachada art déco; cobertura azul)"
+  ],
+  "local_x_m": 239.29,
+  "local_y_m": -82.53,
+  "altitude_m": 575.7,
+  "azimute_fachada": 44.6
+ },
+ "teatro-metropole": {
+  "id": "teatro-metropole",
+  "arquivo": "models/teatro-metropole.gltf",
+  "triangulos": 21610,
+  "arquivo_lod1": "models/teatro-metropole.lod1.gltf",
+  "triangulos_lod1": 856,
+  "bbox": [
+   [
+    -16.6,
+    -17.03,
+    -1.33
+   ],
+   [
+    14.62,
+    17.09,
+    12.7
+   ]
+  ],
+  "modulo": "teatro",
+  "partes_estimadas": [
+   "POSIÇÃO PROVISÓRIA: contorno sem nome no OSM associado ao endereço Rua Duque de Caxias, 312",
+   "laterais e fundos (geminados/sem foto): paredes lisas",
+   "alturas (térreo 5,2 m; pavimento superior 4,8 m; platibanda até ~11,6 m) por proporção na foto"
+  ],
+  "fontes": [
+   "contorno de edifício (Google Open Buildings/Overture) junto ao endereço do POI",
+   "foto do usuário (fachada)"
+  ],
+  "local_x_m": 91.19,
+  "local_y_m": 77.78,
+  "altitude_m": 583.1,
+  "azimute_fachada": 311.4
+ },
+ "fabricas-cti": {
+  "id": "fabricas-cti",
+  "arquivo": "models/fabricas-cti.gltf",
+  "triangulos": 35648,
+  "arquivo_lod1": "models/fabricas-cti.lod1.gltf",
+  "triangulos_lod1": 1662,
+  "bbox": [
+   [
+    -79.78,
+    -71.21,
+    -2.59
+   ],
+   [
+    71.0,
+    69.69,
+    27.01
+   ]
+  ],
+  "modulo": "cti",
+  "partes_estimadas": [
+   "galpões internos em shed (dente de serra): tipologia usual das tecelagens da época; não fotografados",
+   "repetição do módulo da fachada fotografada ao longo de toda a frente (125 m)",
+   "fachadas laterais e de fundos: alvenaria de tijolo com janelas regulares (sem foto)",
+   "alturas (9,2 m na frente; galpões 6,5–10 m) estimadas",
+   "chaminé de tijolos: elemento típico, posição estimada"
+  ],
+  "fontes": [
+   "contorno OSM w543912605",
+   "foto do usuário (fachada de tijolos)"
+  ],
+  "local_x_m": -1124.02,
+  "local_y_m": -26.52,
+  "altitude_m": 582.6,
+  "azimute_fachada": 330.8
+ },
+ "relogio-cti": {
+  "id": "relogio-cti",
+  "arquivo": "models/relogio-cti.gltf",
+  "triangulos": 15002,
+  "arquivo_lod1": "models/relogio-cti.lod1.gltf",
+  "triangulos_lod1": 2416,
+  "bbox": [
+   [
+    -4.32,
+    -6.87,
+    -1.12
+   ],
+   [
+    4.22,
+    7.34,
+    47.15
+   ]
+  ],
+  "modulo": "relogio_cti",
+  "partes_estimadas": [
+   "altura total (~42 m: 10 pavimentos + coroamento) a partir do número de pavimentos do OSM",
+   "faces não fotografadas: mesma malha de janelas",
+   "coroamento com relógios: quadrado centrado na torre (proporção da foto)"
+  ],
+  "fontes": [
+   "contorno OSM w245064623 (building:levels=10)",
+   "foto do usuário (torre do relógio)"
+  ],
+  "local_x_m": -1004.81,
+  "local_y_m": 77.24,
+  "altitude_m": 580.1,
+  "azimute_fachada": 259.9
+ },
+ "parque-vale-do-itaim": {
+  "id": "parque-vale-do-itaim",
+  "arquivo": "models/parque-vale-do-itaim.gltf",
+  "triangulos": 7780,
+  "arquivo_lod1": "models/parque-vale-do-itaim.lod1.gltf",
+  "triangulos_lod1": 1240,
+  "bbox": [
+   [
+    -12.72,
+    -4.23,
+    -0.95
+   ],
+   [
+    12.55,
+    3.65,
+    7.61
+   ]
+  ],
+  "modulo": "itaim",
+  "partes_estimadas": [
+   "dimensões do portal (~26 m de largura, ~7,6 m no frontão) por proporção na foto",
+   "face posterior (voltada para o parque): igual à frontal",
+   "posição: ponto de acesso no limite OSM do parque (o portal em si não está mapeado no OSM)"
+  ],
+  "fontes": [
+   "limite do parque OSM w325368108 + via de acesso",
+   "foto do usuário (portal)"
+  ],
+  "local_x_m": 2260.88,
+  "local_y_m": -1173.02,
+  "altitude_m": 626.9,
+  "azimute_fachada": 15.7,
+  "tipo": "portal"
+ },
+ "alto-do-cristo": {
+  "id": "alto-do-cristo",
+  "arquivo": "models/alto-do-cristo.gltf",
+  "triangulos": 4632,
+  "arquivo_lod1": "models/alto-do-cristo.lod1.gltf",
+  "triangulos_lod1": 2320,
+  "bbox": [
+   [
+    -11.94,
+    -7.9,
+    -3.58
+   ],
+   [
+    7.9,
+    12.45,
+    15.73
+   ]
+  ],
+  "modulo": "cristo",
+  "partes_estimadas": [
+   "orientação da estátua: voltada para o centro histórico (Praça Dom Epaminondas)",
+   "dimensões (rotunda Ø13 m, estátua ~7,5 m) por proporção na foto",
+   "lados e fundos da rotunda: repetição do pano de vidro fotografado"
+  ],
+  "fontes": [
+   "mirante OSM n5077763433 / praça w214343836",
+   "foto do usuário"
+  ],
+  "local_x_m": 965.08,
+  "local_y_m": -1026.21,
+  "altitude_m": 667.1,
+  "azimute_fachada": 316.75835331006994
+ },
+ "estatua-monteiro-lobato": {
+  "id": "estatua-monteiro-lobato",
+  "arquivo": "models/estatua-monteiro-lobato.gltf",
+  "triangulos": 2367,
+  "arquivo_lod1": "models/estatua-monteiro-lobato.lod1.gltf",
+  "triangulos_lod1": 2355,
+  "bbox": [
+   [
+    -2.77,
+    -2.77,
+    -0.89
+   ],
+   [
+    2.77,
+    2.77,
+    8.63
+   ]
+  ],
+  "modulo": "lobato",
+  "partes_estimadas": [
+   "altura da escultura (~7 m) e do pedestal (~1,6 m) estimadas",
+   "costas da escultura (não fotografadas)"
+  ],
+  "fontes": [
+   "obra de arte OSM n11780378334",
+   "foto do usuário"
+  ],
+  "local_x_m": -388.77,
+  "local_y_m": -1216.15,
+  "altitude_m": 606.1,
+  "azimute_fachada": 350.4
+ },
+ "havan": {
+  "id": "havan",
+  "arquivo": "models/havan.gltf",
+  "triangulos": 6614,
+  "arquivo_lod1": "models/havan.lod1.gltf",
+  "triangulos_lod1": 194,
+  "bbox": [
+   [
+    -40.73,
+    -34.42,
+    -1.7
+   ],
+   [
+    32.96,
+    37.24,
+    15.27
+   ]
+  ],
+  "modulo": "havan",
+  "partes_estimadas": [
+   "laterais e fundos (sem foto): painéis lisos de loja de grande porte",
+   "frente regularizada em linha reta (o contorno OSM tem um recuo central)",
+   "alturas (colunata ~9 m, frontão ~14,5 m) por proporção na foto; painéis publicitários genéricos"
+  ],
+  "fontes": [
+   "contorno OSM w479940216",
+   "foto do usuário (fachada)"
+  ],
+  "local_x_m": 428.59,
+  "local_y_m": 528.12,
+  "altitude_m": 572.4,
+  "azimute_fachada": 318.9
+ },
+ "taubate-shopping": {
+  "id": "taubate-shopping",
+  "arquivo": "models/taubate-shopping.gltf",
+  "triangulos": 7155,
+  "arquivo_lod1": "models/taubate-shopping.lod1.gltf",
+  "triangulos_lod1": 423,
+  "bbox": [
+   [
+    -130.63,
+    -99.68,
+    -7.11
+   ],
+   [
+    126.45,
+    111.26,
+    17.2
+   ]
+  ],
+  "modulo": "taubate_shopping",
+  "partes_estimadas": [
+   "fachadas além da entrada principal (sem foto): painéis lisos",
+   "altura do volume (~15 m) e do pano de vidro por proporção na foto",
+   "raio da fachada curva ajustado à frente do contorno OSM"
+  ],
+  "fontes": [
+   "contorno OSM w505412781",
+   "foto do usuário (entrada principal)"
+  ],
+  "local_x_m": -2658.4,
+  "local_y_m": 286.43,
+  "altitude_m": 565.9,
+  "azimute_fachada": 172.0
+ },
+ "prefeitura": {
+  "id": "prefeitura",
+  "arquivo": "models/prefeitura.gltf",
+  "triangulos": 31013,
+  "arquivo_lod1": "models/prefeitura.lod1.gltf",
+  "triangulos_lod1": 1404,
+  "bbox": [
+   [
+    -20.85,
+    -21.81,
+    -1.73
+   ],
+   [
+    21.27,
+    21.83,
+    11.49
+   ]
+  ],
+  "modulo": "prefeitura",
+  "partes_estimadas": [
+   "POSIÇÃO PROVISÓRIA (contorno sem nome no OSM associado ao endereço Av. Tiradentes, 520)",
+   "alas posteriores e fachadas laterais (sem foto): mesma linguagem da fachada fotografada",
+   "alturas (térreo 4,2 m; superior 3,8 m) e telhado de quatro águas estimados"
+  ],
+  "fontes": [
+   "contorno de edifício (Google Open Buildings/Overture) junto ao endereço do POI",
+   "foto do usuário (fachada)"
+  ],
+  "local_x_m": -1005.6,
+  "local_y_m": -454.09,
+  "altitude_m": 586.0,
+  "azimute_fachada": 57.0
+ },
+ "terminal-rodoviario": {
+  "id": "terminal-rodoviario",
+  "arquivo": "models/terminal-rodoviario.gltf",
+  "triangulos": 38704,
+  "arquivo_lod1": "models/terminal-rodoviario.lod1.gltf",
+  "triangulos_lod1": 2270,
+  "bbox": [
+   [
+    -53.1,
+    -80.81,
+    -2.05
+   ],
+   [
+    52.94,
+    79.93,
+    12.13
+   ]
+  ],
+  "modulo": "rodoviaria",
+  "partes_estimadas": [
+   "altura livre (~7 m) e platibanda azul (~3,4 m, inclinada) por proporção na foto",
+   "malha dos pilares (14,5 x 21,6 m) e módulo da estrutura espacial (4,5 m) estimados",
+   "plataformas, bloco de bilheterias e quiosques sob a cobertura: disposição estimada (sem foto do interior)",
+   "faces laterais e posterior da platibanda: iguais à frontal, sem letreiro"
+  ],
+  "fontes": [
+   "contorno OSM w480748833",
+   "foto do usuário (cobertura e letreiro)"
+  ],
+  "local_x_m": 2037.08,
+  "local_y_m": 730.11,
+  "altitude_m": 581.7,
+  "azimute_fachada": 284.2
+ },
+ "museu-monteiro-lobato": {
+  "id": "museu-monteiro-lobato",
+  "arquivo": "models/museu-monteiro-lobato.gltf",
+  "triangulos": 11008,
+  "arquivo_lod1": "models/museu-monteiro-lobato.lod1.gltf",
+  "triangulos_lod1": 1516,
+  "bbox": [
+   [
+    -33.44,
+    -35.14,
+    -1.73
+   ],
+   [
+    32.68,
+    33.65,
+    8.39
+   ]
+  ],
+  "modulo": "museu_lobato",
+  "partes_estimadas": [
+   "alas laterais e posterior em torno de pátio interno: ocupação do contorno OSM, sem foto",
+   "pé-direito (~4,6 m) e inclinação do telhado (~28°) por proporção na foto",
+   "posição do cruzeiro (~10 m à frente, à esquerda da fachada) pela perspectiva da foto"
+  ],
+  "fontes": [
+   "contorno do edifício no parque OSM w665724964",
+   "foto do usuário (fachada e cruzeiro)"
+  ],
+  "local_x_m": -918.48,
+  "local_y_m": 531.33,
+  "altitude_m": 584.1,
+  "azimute_fachada": 129.9
+ },
+ "via-vale-garden-shopping": {
+  "id": "via-vale-garden-shopping",
+  "arquivo": "models/via-vale-garden-shopping.gltf",
+  "triangulos": 4189,
+  "arquivo_lod1": "models/via-vale-garden-shopping.lod1.gltf",
+  "triangulos_lod1": 259,
+  "bbox": [
+   [
+    -102.58,
+    -142.24,
+    -12.0
+   ],
+   [
+    110.31,
+    142.23,
+    19.0
+   ]
+  ],
+  "modulo": "via_vale",
+  "partes_estimadas": [
+   "fachadas além da entrada fotografada: painéis lisos de concreto (sem foto)",
+   "altura do volume principal (~19 m na frente) e da marquise (6,5–9,5 m) por proporção na foto",
+   "posição da entrada no ponto do registro do shopping; letras '♥TAUBATÉ' ~13 m à frente, no gramado"
+  ],
+  "fontes": [
+   "contorno de edifício do shopping (Overture/OSM)",
+   "foto do usuário (entrada principal)"
+  ],
+  "local_x_m": -4978.33,
+  "local_y_m": -3046.42,
+  "altitude_m": 598.8,
+  "azimute_fachada": 332.3
+ },
+ "tv-vanguarda": {
+  "id": "tv-vanguarda",
+  "arquivo": "models/tv-vanguarda.gltf",
+  "triangulos": 5945,
+  "arquivo_lod1": "models/tv-vanguarda.lod1.gltf",
+  "triangulos_lod1": 569,
+  "bbox": [
+   [
+    -14.79,
+    -16.36,
+    -3.06
+   ],
+   [
+    24.11,
+    17.67,
+    10.98
+   ]
+  ],
+  "modulo": "tv_vanguarda",
+  "partes_estimadas": [
+   "edifício da emissora (2 pavimentos, ~7 m) na parte posterior do contorno OSM: sem foto",
+   "muro frontal (~3,2 m acima do ponto mais alto) no alinhamento do contorno; portão à esquerda (pela foto)",
+   "bloco escuro do letreiro centrado na base da torre; dimensões e antena parabólica por proporção na foto"
+  ],
+  "fontes": [
+   "contorno OSM w471255082",
+   "torre OSM n8907256655",
+   "foto do usuário (muro e letreiro)"
+  ],
+  "local_x_m": 1019.06,
+  "local_y_m": -1031.98,
+  "altitude_m": 670.4,
+  "azimute_fachada": 67.4
+ },
+ "torre-n8907256655": {
+  "id": "torre-n8907256655",
+  "arquivo": "models/torre-n8907256655.gltf",
+  "triangulos": 2584,
+  "bbox": [
+   [
+    -4.2,
+    -4.2,
+    -1.47
+   ],
+   [
+    4.2,
+    4.2,
+    80.82
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~72 m) estimada: não há tag de altura no OSM; foto mostra só a base",
+   "pintura laranja/branca em 9 faixas (balizamento) conforme a foto"
+  ],
+  "fontes": [
+   "nó OSM n8907256655 (communication_tower)"
+  ],
+  "local_x_m": 1026.96,
+  "local_y_m": -1034.41,
+  "altitude_m": 671.0,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "TV Vanguarda (Globo)",
+  "classe_osm": "communication_tower",
+  "altura_estimada_m": 72.0
+ },
+ "torre-n8907264917": {
+  "id": "torre-n8907264917",
+  "arquivo": "models/torre-n8907264917.gltf",
+  "triangulos": 1432,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.25
+   ],
+   [
+    2.2,
+    2.2,
+    39.38
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~35 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n8907264917 (mobile_phone_tower)"
+  ],
+  "local_x_m": 712.19,
+  "local_y_m": -1145.18,
+  "altitude_m": 639.2,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 35.0
+ },
+ "torre-n7778053149": {
+  "id": "torre-n7778053149",
+  "arquivo": "models/torre-n7778053149.gltf",
+  "triangulos": 1648,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.01
+   ],
+   [
+    2.2,
+    2.2,
+    43.86
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~39 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n7778053149 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1106.1,
+  "local_y_m": -1064.66,
+  "altitude_m": 677.0,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 39.0
+ },
+ "torre-n8907248547": {
+  "id": "torre-n8907248547",
+  "arquivo": "models/torre-n8907248547.gltf",
+  "triangulos": 1324,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.29
+   ],
+   [
+    2.2,
+    2.2,
+    36.02
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~32 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n8907248547 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1116.48,
+  "local_y_m": -1202.92,
+  "altitude_m": 676.3,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 32.0
+ },
+ "torre-n7778053147": {
+  "id": "torre-n7778053147",
+  "arquivo": "models/torre-n7778053147.gltf",
+  "triangulos": 1540,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.04
+   ],
+   [
+    2.2,
+    2.2,
+    41.62
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~37 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n7778053147 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1120.43,
+  "local_y_m": -1064.71,
+  "altitude_m": 677.5,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 37.0
+ },
+ "torre-n8907263120": {
+  "id": "torre-n8907263120",
+  "arquivo": "models/torre-n8907263120.gltf",
+  "triangulos": 1696,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.12
+   ],
+   [
+    2.2,
+    2.2,
+    36.02
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~32 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n8907263120 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1154.4,
+  "local_y_m": -1574.9,
+  "altitude_m": 652.4,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 32.0
+ },
+ "torre-n7778053148": {
+  "id": "torre-n7778053148",
+  "arquivo": "models/torre-n7778053148.gltf",
+  "triangulos": 1984,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.03
+   ],
+   [
+    2.2,
+    2.2,
+    42.74
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~38 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n7778053148 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1175.61,
+  "local_y_m": -1045.89,
+  "altitude_m": 676.4,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 38.0
+ },
+ "torre-n2239053752": {
+  "id": "torre-n2239053752",
+  "arquivo": "models/torre-n2239053752.gltf",
+  "triangulos": 1696,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -0.94
+   ],
+   [
+    2.2,
+    2.2,
+    33.78
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~30 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n2239053752 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1181.95,
+  "local_y_m": -1089.77,
+  "altitude_m": 680.3,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 30.0
+ },
+ "torre-n7778053151": {
+  "id": "torre-n7778053151",
+  "arquivo": "models/torre-n7778053151.gltf",
+  "triangulos": 1648,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -0.82
+   ],
+   [
+    2.2,
+    2.2,
+    46.1
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~41 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n7778053151 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1188.99,
+  "local_y_m": -1144.73,
+  "altitude_m": 681.9,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 41.0
+ },
+ "torre-n7778053146": {
+  "id": "torre-n7778053146",
+  "arquivo": "models/torre-n7778053146.gltf",
+  "triangulos": 1984,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.12
+   ],
+   [
+    2.2,
+    2.2,
+    40.5
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~36 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n7778053146 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1200.38,
+  "local_y_m": -1037.17,
+  "altitude_m": 675.3,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 36.0
+ },
+ "torre-n8907256654": {
+  "id": "torre-n8907256654",
+  "arquivo": "models/torre-n8907256654.gltf",
+  "triangulos": 2128,
+  "bbox": [
+   [
+    -2.2,
+    -2.2,
+    -1.17
+   ],
+   [
+    2.2,
+    2.2,
+    44.98
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~40 m) estimada (sem tag de altura no OSM); aço galvanizado típico de telefonia"
+  ],
+  "fontes": [
+   "nó OSM n8907256654 (mobile_phone_tower)"
+  ],
+  "local_x_m": 1202.38,
+  "local_y_m": -965.02,
+  "altitude_m": 665.1,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "mobile_phone_tower",
+  "altura_estimada_m": 40.0
+ },
+ "torre-n7778053150": {
+  "id": "torre-n7778053150",
+  "arquivo": "models/torre-n7778053150.gltf",
+  "triangulos": 1996,
+  "bbox": [
+   [
+    -3.1,
+    -3.1,
+    -1.18
+   ],
+   [
+    3.1,
+    3.1,
+    61.78
+   ]
+  ],
+  "modulo": "torres",
+  "partes_estimadas": [
+   "altura (~55 m) e pintura de balizamento estimadas (sem foto; sem tag de altura)"
+  ],
+  "fontes": [
+   "nó OSM n7778053150 (communication_tower)"
+  ],
+  "local_x_m": 1220.68,
+  "local_y_m": -1077.81,
+  "altitude_m": 678.8,
+  "azimute_fachada": 0.0,
+  "tipo": "torre",
+  "emissora": "não identificada",
+  "classe_osm": "communication_tower",
+  "altura_estimada_m": 55.0
+ },
+ "museu-mazzaropi": {
+  "id": "museu-mazzaropi",
+  "arquivo": "models/museu-mazzaropi.gltf",
+  "triangulos": 15630,
+  "arquivo_lod1": "models/museu-mazzaropi.lod1.gltf",
+  "triangulos_lod1": 608,
+  "bbox": [
+   [
+    -11.63,
+    -32.37,
+    -1.78
+   ],
+   [
+    11.65,
+    32.37,
+    8.5
+   ]
+  ],
+  "modulo": "mazzaropi",
+  "partes_estimadas": [
+   "toda a arquitetura (sem referência fotográfica): alpendre, aberturas, cores e telhado estimados"
+  ],
+  "fontes": [
+   "contorno OSM w363289192"
+  ],
+  "local_x_m": 2760.43,
+  "local_y_m": -2054.2,
+  "altitude_m": 586.8,
+  "azimute_fachada": 264.7
+ },
+ "camara-municipal": {
+  "id": "camara-municipal",
+  "arquivo": "models/camara-municipal.gltf",
+  "triangulos": 6842,
+  "arquivo_lod1": "models/camara-municipal.lod1.gltf",
+  "triangulos_lod1": 454,
+  "bbox": [
+   [
+    -30.31,
+    -30.06,
+    -1.18
+   ],
+   [
+    31.19,
+    27.91,
+    11.67
+   ]
+  ],
+  "modulo": "camara",
+  "partes_estimadas": [
+   "toda a arquitetura (sem referência fotográfica): alturas, materiais e aberturas estimados",
+   "plenário envidraçado no trecho semicircular do contorno OSM (interpretação da planta)"
+  ],
+  "fontes": [
+   "contorno OSM w1354037012"
+  ],
+  "local_x_m": -1311.22,
+  "local_y_m": -558.12,
+  "altitude_m": 576.3,
+  "azimute_fachada": 52.5
+ },
+ "avenida-do-povo": {
+  "id": "avenida-do-povo",
+  "arquivo": "models/avenida-do-povo.gltf",
+  "triangulos": 8652,
+  "arquivo_lod1": "models/avenida-do-povo.lod1.gltf",
+  "triangulos_lod1": 3636,
+  "bbox": [
+   [
+    -110.75,
+    -82.08,
+    -5.23
+   ],
+   [
+    107.98,
+    83.74,
+    15.0
+   ]
+  ],
+  "modulo": "avenida_povo",
+  "partes_estimadas": [
+   "estrutura da cobertura (arco metálico sobre pilares a cada ~10 m), alturas e piso: sem referência"
+  ],
+  "fontes": [
+   "contorno OSM w473910486"
+  ],
+  "local_x_m": -1195.07,
+  "local_y_m": -591.25,
+  "altitude_m": 580.8,
+  "azimute_fachada": 215.2
+ }
+}

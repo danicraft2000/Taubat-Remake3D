@@ -396,5 +396,165 @@
   "postes_osm": 24,
   "postes_estimados": 26304
  },
- "atribuicao": "© colaboradores do OpenStreetMap (ODbL) via Overture Maps; contornos complementares Google Open Buildings (CC BY 4.0) e Microsoft ML Buildings (ODbL); relevo Copernicus DEM GLO-30 © DLR/Airbus/ESA"
+ "atribuicao": "© colaboradores do OpenStreetMap (ODbL) via Overture Maps; contornos complementares Google Open Buildings (CC BY 4.0) e Microsoft ML Buildings (ODbL); relevo Copernicus DEM GLO-30 © DLR/Airbus/ESA",
+ "chao": {
+  "arquivo": "ground.jpg",
+  "x0": -8000.0,
+  "y0": -6000.0,
+  "x1": 7000.0,
+  "y1": 3000.0,
+  "m_por_px": 4.0,
+  "cores": {
+   "chao": [
+    128,
+    122,
+    104
+   ],
+   "uso_do_solo": {
+    "1": [
+     88,
+     122,
+     62
+    ],
+    "2": [
+     74,
+     128,
+     64
+    ],
+    "3": [
+     160,
+     92,
+     72
+    ],
+    "4": [
+     176,
+     160,
+     128
+    ],
+    "5": [
+     168,
+     164,
+     156
+    ],
+    "6": [
+     96,
+     96,
+     98
+    ],
+    "7": [
+     104,
+     124,
+     86
+    ],
+    "8": [
+     140,
+     132,
+     112
+    ],
+    "9": [
+     126,
+     122,
+     116
+    ],
+    "10": [
+     134,
+     130,
+     124
+    ],
+    "11": [
+     136,
+     128,
+     114
+    ],
+    "12": [
+     118,
+     136,
+     72
+    ],
+    "13": [
+     126,
+     130,
+     78
+    ],
+    "14": [
+     52,
+     80,
+     44
+    ],
+    "15": [
+     96,
+     110,
+     62
+    ],
+    "16": [
+     84,
+     104,
+     82
+    ],
+    "20": [
+     62,
+     88,
+     104
+    ],
+    "21": [
+     64,
+     90,
+     102
+    ]
+   },
+   "asfalto": [
+    60,
+    62,
+    66
+   ],
+   "calcada": [
+    158,
+    154,
+    146
+   ],
+   "vias": {
+    "footway": [
+     164,
+     158,
+     148
+    ],
+    "path": [
+     150,
+     132,
+     104
+    ],
+    "cycleway": [
+     120,
+     64,
+     60
+    ],
+    "steps": [
+     160,
+     156,
+     150
+    ],
+    "track": [
+     138,
+     112,
+     82
+    ],
+    "pedestrian": [
+     168,
+     164,
+     156
+    ],
+    "standard_gauge": [
+     92,
+     86,
+     80
+    ]
+   }
+  },
+  "noite": {
+   "arquivo": "ground_night.jpg",
+   "m_por_px": 8.0,
+   "postes": 26328,
+   "fachadas_comerciais": 6310
+  }
+ }
 }

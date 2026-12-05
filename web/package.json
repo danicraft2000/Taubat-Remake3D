@@ -1,0 +1,26 @@
+{
+  "name": "taubate-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Taubaté 3D — monumentos e edifícios reais reconstruídos e georreferenciados (Three.js + CesiumJS)",
+  "scripts": {
+    "predev": "node scripts/copy-cesium.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-cesium.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "optimize-models": "node scripts/optimize-models.mjs"
+  },
+  "dependencies": {
+    "cesium": "^1.148.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "vite": "^8.4.1"
+  }
+}
