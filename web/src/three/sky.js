@@ -49,6 +49,22 @@ export class SkySystem {
     this.cubeCam = new THREE.CubeCamera(1, 2000, this.cubeRT);
     this.envCube = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType });
     this.envCam = new THREE.CubeCamera(1, 2000, this.envCube);
+    this.envScene = new THREE.Scene();
+    this.envSky = new Sky();
+    this.envSky.scale.setScalar(1000);
+    this.envSky.material.uniforms = this.sky.material.uniforms;
+    this.envSky.material.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',
+        'float lumE = dot( texColor, vec3( 0.2126, 0.7152, 0.0722 ) );\ngl_FragColor = vec4( mix( vec3( lumE ), texColor, 0.45 ), 1.0 );');
+    };
+    this.envSky.material.customProgramCacheKey = () => 'sky-dessaturado';
+    this.envScene.add(this.envSky);
+    // escalas: o céu do modelo é ~3-7x mais forte que a luz do sol da cena; ambos são trazidos à proporção
+    // de um dia claro (sol ~4x o céu difuso) e a exposição se ajusta à hora (como uma câmera)
+    this.SKY_K = 0.2;
+    this.SUN_I = 8.0;
+    this.exposure = 0.3;
+    this.emissiveGain = 1;
     this.pmrem = new THREE.PMREMGenerator(renderer);
     this.envRT = null;
     scene.background = this.cubeRT.texture;
@@ -88,17 +104,26 @@ export class SkySystem {
     if (this.elev > -3) this.lightDir.copy(this.sunDir); else this.lightDir.copy(moon);
     const low = smooth(25, 2, this.elev); // sol baixo: luz mais quente e fraca
     const sunCol = new THREE.Color().setRGB(1.0, 0.96 - 0.22 * low, 0.9 - 0.42 * low);
-    const sunI = 3.2 * smooth(-3, 6, this.elev) * (1 - 0.45 * low);
+    const sunI = this.SUN_I * smooth(-3, 6, this.elev) * (1 - 0.45 * low);
     if (this.elev > -3) {
       this.light.color.copy(sunCol);
       this.light.intensity = sunI;
     } else {
       this.light.color.setRGB(0.62, 0.72, 1.0);
-      this.light.intensity = 0.22 * this.night;
+      this.light.intensity = 0.3 * this.night;
     }
-    this.hemi.intensity = 0.25 * day + 0.16 * this.night;
-    this.hemi.color.setRGB(0.8 * day + 0.35 * this.night, 0.86 * day + 0.42 * this.night, day + 0.65 * this.night);
-    this.scene.environmentIntensity = 0.9 * day + 0.6 * this.night;
+    const moonAmb = 0.2 * this.night;
+    this.hemi.intensity = moonAmb;
+    this.hemi.color.setRGB(0.45, 0.55, 0.85);
+    this.hemi.groundColor.setRGB(0.12, 0.11, 0.1);
+    this.scene.environmentIntensity = this.SKY_K;
+    this.scene.backgroundIntensity = this.SKY_K;
+    // exposição: brilho esperado de uma superfície branca (média entre chão e fachada) -> ~0,8 na tela
+    const Esky = this.skyIrradianceLum() * this.SKY_K;
+    const sinE = Math.max(0, s.z), cosE = Math.sqrt(1 - sinE * sinE);
+    const key = (sunI * (0.5 * sinE + 0.3 * cosE) + Esky + (0.3 * this.night * 0.6 + moonAmb)) / Math.PI;
+    this.exposure = Math.min(3.0, Math.max(0.12, 0.66 / Math.max(key, 1e-4)));
+    this.emissiveGain = Math.min(1, Math.max(0.12, 0.6 / this.exposure));
     this.stars.material.opacity = this.night * this.night;
     this.stars.visible = this.night > 0.02;
     this.scene.fog.density = this.fogDensity * (1 - 0.35 * this.night);
@@ -111,7 +136,7 @@ export class SkySystem {
     u.showSunDisc.value = 1;
     this.cubeCam.update(r, this.skyScene);
     u.showSunDisc.value = 0;
-    this.envCam.update(r, this.skyScene);
+    this.envCam.update(r, this.envScene);
     if (this.envRT) this.envRT.dispose();
     this.envRT = this.pmrem.fromCubemap(this.envCube.texture);
     this.scene.environment = this.envRT.texture;
@@ -125,7 +150,25 @@ export class SkySystem {
       sum[0] += c[0] / 8; sum[1] += c[1] / 8; sum[2] += c[2] / 8;
     }
     const c = this.scene.fog.color;
-    c.setRGB(Math.max(sum[0], 0.006), Math.max(sum[1], 0.008), Math.max(sum[2], 0.014));
+    const k = this.SKY_K;
+    c.setRGB(Math.max(sum[0] * k, 0.0012), Math.max(sum[1] * k, 0.0016), Math.max(sum[2] * k, 0.0028));
+  }
+
+  skyIrradianceLum() {
+    const u = this.sky.material.uniforms;
+    const d = new THREE.Vector3();
+    let E = 0, n = 0;
+    for (let i = 0; i < 24; i++) {
+      for (let j = 0; j < 8; j++) {
+        const az = ((i + 0.5) / 24) * Math.PI * 2, z = (j + 0.5) / 8;
+        const c = Math.sqrt(1 - z * z);
+        d.set(Math.cos(az) * c, z, Math.sin(az) * c);
+        const L = skyRadiance(d, this.sunDir, u);
+        E += (0.2126 * L[0] + 0.7152 * L[1] + 0.0722 * L[2]) * z;
+        n++;
+      }
+    }
+    return (E / n) * 2 * Math.PI;
   }
 
   // sombra acompanha o ponto de interesse (com encaixe no texel para não "tremer")

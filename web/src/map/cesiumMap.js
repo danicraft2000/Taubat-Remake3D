@@ -62,6 +62,10 @@ export async function createMap(container, { data, man, terrain, overview, onSel
     infoBox: false, selectionIndicator: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
   });
   const scene = viewer.scene;
+  // luz do sol fixa às 10h30 de hoje em Taubaté (UTC-3): o mapa fica legível a qualquer hora real
+  const d = new Date();
+  viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 13, 30)));
+  viewer.clock.shouldAnimate = false;
   scene.globe.baseColor = Cesium.Color.fromCssColorString('#cfd3c1');
   scene.globe.depthTestAgainstTerrain = true;
   scene.globe.maximumScreenSpaceError = 1.5;
@@ -82,6 +86,17 @@ export async function createMap(container, { data, man, terrain, overview, onSel
   // marcadores e modelos
   const pos = (lon, lat, h) => Cesium.Cartesian3.fromDegrees(lon, lat, h);
   const items = new Map();
+  // nomes só de perto, ao passar o mouse ou no selecionado: de longe eles se sobrepõem no centro
+  const NEAR = new Cesium.DistanceDisplayCondition(0, 2600);
+  const ALWAYS = new Cesium.DistanceDisplayCondition(0, Number.MAX_VALUE);
+  const shown = new Set();
+  const showLabel = (id, key, on) => {
+    const it = items.get(id);
+    if (!it || !it.ent.label) return;
+    if (on) it[key] = true; else delete it[key];
+    it.ent.label.distanceDisplayCondition = it.hover || it.sel ? ALWAYS : NEAR;
+    scene.requestRender();
+  };
   for (const r of data.referencias) {
     const m = r.modelo || {};
     const top = m.bbox ? m.bbox[1][2] : 10;
@@ -94,7 +109,7 @@ export async function createMap(container, { data, man, terrain, overview, onSel
         outlineColor: Cesium.Color.fromCssColorString('#1b1f24'), outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
         verticalOrigin: Cesium.VerticalOrigin.BOTTOM, pixelOffset: new Cesium.Cartesian2(0, -40),
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
-        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 9000) },
+        distanceDisplayCondition: NEAR },
     });
     items.set(r.id, { r, ent, top });
   }
@@ -120,15 +135,24 @@ export async function createMap(container, { data, man, terrain, overview, onSel
         distanceDisplayCondition: new Cesium.DistanceDisplayCondition(1500, 20000), disableDepthTestDistance: Number.POSITIVE_INFINITY },
     });
   }
-  // modelos leves (mesmos glTF do modo 3D; eixo Y para cima -> Leste/Norte/Cima)
+  // modelos leves (mesmos glTF do modo 3D; eixo Y para cima -> Leste/Norte/Cima).
+  // Sem atributo TANGENT o Cesium aplica o mapa de normais de forma errada (fachadas escuras, como metal):
+  // na escala do mapa basta a normal geométrica. O brilho noturno das janelas também fica desligado de dia.
+  const mapShader = new Cesium.CustomShader({
+    fragmentShaderText: `void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
+      material.normalEC = normalize(fsInput.attributes.normalEC);
+      material.emissive = vec3(0.0);
+    }`,
+  });
   const all = [...data.referencias, ...data.torres];
   Promise.all(all.map(async (r) => {
     const m = r.modelo;
     if (!m) return;
     const [lon, lat] = toLonLat(m.x ?? r.x, m.y ?? r.y);
     try {
+      // o glTF já está em (leste, cima, sul): só a conversão Y->Z; sem a correção de "frente" Z->X do Cesium
       const model = await Cesium.Model.fromGltfAsync({
-        url: m.arquivo_lod1 || m.arquivo, id: r.id,
+        url: m.arquivo_lod1 || m.arquivo, id: r.id, upAxis: Cesium.Axis.Y, forwardAxis: Cesium.Axis.X, customShader: mapShader,
         modelMatrix: Cesium.Transforms.eastNorthUpToFixedFrame(pos(lon, lat, m.alt ?? r.alt)),
       });
       scene.primitives.add(model);
@@ -136,6 +160,17 @@ export async function createMap(container, { data, man, terrain, overview, onSel
   })).then(() => scene.requestRender());
 
   const handler = new Cesium.ScreenSpaceEventHandler(scene.canvas);
+  let hovered = null;
+  handler.setInputAction((ev) => {
+    const picked = scene.pick(ev.endPosition);
+    let id = picked ? picked.id?.id ?? picked.id ?? picked.primitive?.id ?? null : null;
+    if (typeof id !== 'string' || !items.has(id)) id = null;
+    if (id === hovered) return;
+    if (hovered) showLabel(hovered, 'hover', false);
+    hovered = id;
+    if (id) showLabel(id, 'hover', true);
+    scene.canvas.style.cursor = id ? 'pointer' : '';
+  }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
   handler.setInputAction((ev) => {
     const picked = scene.pick(ev.position);
     let id = null;
@@ -152,9 +187,13 @@ export async function createMap(container, { data, man, terrain, overview, onSel
 
   return {
     viewer,
+    Cesium,
     flyTo(id) {
       const it = items.get(id);
       if (!it) return;
+      for (const k of [...shown]) { showLabel(k, 'sel', false); shown.delete(k); }
+      showLabel(id, 'sel', true);
+      shown.add(id);
       const r = it.r;
       const center = pos(r.lon, r.lat, r.alt + it.top * 0.4);
       const size = r.modelo?.bbox ? Math.hypot(r.modelo.bbox[1][0] - r.modelo.bbox[0][0], r.modelo.bbox[1][1] - r.modelo.bbox[0][1]) : 60;

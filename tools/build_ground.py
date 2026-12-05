@@ -26,7 +26,7 @@ ORDER = [11, 10, 9, 8, 13, 12, 15, 14, 16, 1, 7, 2, 3, 4, 5, 6, 20, 21]
 URBAN = {"primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "trunk"}
 ROAD = {"footway": (164, 158, 148), "path": (150, 132, 104), "cycleway": (120, 64, 60), "steps": (160, 156, 150),
         "track": (138, 112, 82), "pedestrian": (168, 164, 156), "standard_gauge": (92, 86, 80)}
-ASPHALT = (60, 62, 66)
+ASPHALT = (84, 85, 88)  # asfalto gasto (albedo ~0,09); mais escuro, em perspectiva a via parecia sombra
 SIDEWALK = (158, 154, 146)
 BLD = (92, 88, 84)
 
@@ -66,8 +66,11 @@ def main():
     arr = np.clip(np.asarray(im, dtype=np.float32) + noise, 0, 255).astype(np.uint8)
     out = os.path.join(ROOT, "web", "public", "world", "ground.jpg")
     Image.fromarray(arr).save(out, quality=84, optimize=True, progressive=True)
+    noite = man.get("chao", {}).get("noite")  # gerado por tools/build_night.py
     man["chao"] = dict(arquivo="ground.jpg", x0=x0, y0=y0, x1=x1, y1=y1, m_por_px=MPP,
                        cores=dict(chao=GROUND, uso_do_solo=LU, asfalto=ASPHALT, calcada=SIDEWALK, vias=ROAD))
+    if noite:
+        man["chao"]["noite"] = noite
     json.dump(man, open(os.path.join(ROOT, "web", "public", "world", "manifest.json"), "w"), ensure_ascii=False,
               indent=1)
     print(f"{out}: {W}x{H}, {os.path.getsize(out) / 1e6:.1f} MB", file=sys.stderr)

@@ -50,7 +50,8 @@ export class Labels {
     for (const o of this.pins) {
       const d = o.position.distanceTo(cp);
       const torre = o.userData.kind === 'torre';
-      const max = torre ? 700 : 6500;
+      // ao nível da rua só os próximos: de longe os rótulos se amontoam no horizonte
+      const max = torre ? 700 : heightAboveGround < 40 ? 1500 : 6500;
       const sel = o.userData.id === this.selected;
       o.visible = sel || d < max;
       if (o.visible) o.element.style.opacity = sel ? 1 : String(Math.min(1, Math.max(0.25, 1.15 - d / max)));

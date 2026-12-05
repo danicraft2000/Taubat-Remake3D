@@ -94,14 +94,18 @@ export function buildTileBuildingArrays(list, ox, oy, terrain) {
     if (n) { groups.push([nv, n, mi]); nv += n; }
   });
   if (!nv) return null;
-  const position = new Float32Array(nv * 3), normal = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
-  const color = new Float32Array(nv * 3), cell = new Uint8Array(nv * 2);
+  // formatos compactos: normal em bytes com sinal, cor em bytes (28 B por vértice em vez de 46)
+  const position = new Float32Array(nv * 3), normal = new Int8Array(nv * 3), uv = new Float32Array(nv * 2);
+  const color = new Uint8Array(nv * 3), cell = new Uint8Array(nv * 2);
   let o3 = 0, o2 = 0;
   for (const acc of parts) {
     const n = acc.p.length / 3;
     if (!n) continue;
-    position.set(acc.p, o3); normal.set(acc.n, o3); uv.set(acc.uv, o2);
-    color.set(acc.c, o3);
+    position.set(acc.p, o3); uv.set(acc.uv, o2);
+    for (let k = 0; k < n * 3; k++) {
+      normal[o3 + k] = Math.round(acc.n[k] * 127);
+      color[o3 + k] = Math.round(Math.min(1, Math.max(0, acc.c[k])) * 255);
+    }
     if (acc.cell.length) cell.set(acc.cell, o2);
     o3 += n * 3; o2 += n * 2;
   }

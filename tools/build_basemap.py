@@ -120,6 +120,20 @@ def merc(lon, lat, z):
     return x, y
 
 
+def save_overview(q, path, border=4):
+    """Grava a visão geral (paleta) com uma moldura transparente: o CesiumJS estica a borda da imagem além do
+    seu retângulo; com a borda transparente, nada aparece fora da área mapeada."""
+    a = np.array(q)
+    a[:border, :] = 255
+    a[-border:, :] = 255
+    a[:, :border] = 255
+    a[:, -border:] = 255
+    pal = (q.getpalette() + [0] * 768)[:768]
+    out = Image.fromarray(a, mode="P")
+    out.putpalette(pal)
+    out.save(path, transparency=bytes([255] * 255 + [0]))
+
+
 def main():
     man, tiles = load_world()
     lmk = landmark_rings()
@@ -172,7 +186,7 @@ def main():
     dr = ImageDraw.Draw(im)
     tf = lambda a: np.c_[(a[:, 0] - X0) / MPP, (Y1 - a[:, 1]) / MPP]
     draw_features(dr, tf, list(tiles.values()), 1.0 / MPP, 14, lmk)
-    im.quantize(colors=128, method=Image.Quantize.MEDIANCUT).save(os.path.join(OUT, "overview.png"), optimize=True)
+    save_overview(im.quantize(colors=128, method=Image.Quantize.MEDIANCUT), os.path.join(OUT, "overview.png"))
     json.dump(dict(x0=X0, y0=Y0, x1=X1, y1=Y1, m_por_px=MPP, w=W, h=H,
                    tiles=dict(zmin=ZMIN, zmax=ZMAX, ret=[lon0, lat0, lon1, lat1])),
               open(os.path.join(OUT, "overview.json"), "w"), indent=1)

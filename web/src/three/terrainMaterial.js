@@ -10,7 +10,7 @@ export function averageColor(tex) {
   const img = tex.image;
   const c = document.createElement('canvas');
   c.width = c.height = 32;
-  const g = c.getContext('2d');
+  const g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(img, 0, 0, 32, 32);
   const d = g.getImageData(0, 0, 32, 32).data;
   const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
@@ -71,11 +71,14 @@ float waterW = 0.0;
     float asph = grayW * (1.0 - smoothstep(0.36, 0.46, lum));
     float pave = grayW - asph;
     float soil = max(0.0, 1.0 - green - grayW);
-    vec3 d = texture2D(tGrass, wuv * 0.22).rgb / uAvgGrass * green
-           + texture2D(tAsph, wuv * 0.2).rgb / uAvgAsph * asph
+    // duas escalas (uma girada) para disfarçar a repetição do ladrilho
+    vec2 w2 = mat2(0.8, -0.6, 0.6, 0.8) * wuv * 0.27 + vec2(0.37, 0.71);
+    vec3 d = (texture2D(tGrass, wuv * 0.22).rgb + texture2D(tGrass, w2 * 0.22).rgb) * 0.5 / uAvgGrass * green
+           + (texture2D(tAsph, wuv * 0.2).rgb + texture2D(tAsph, w2 * 0.2).rgb) * 0.5 / uAvgAsph * asph
            + texture2D(tPave, wuv * 0.33).rgb / uAvgPave * pave
-           + texture2D(tSoil, wuv * 0.25).rgb / uAvgSoil * soil;
+           + (texture2D(tSoil, wuv * 0.25).rgb + texture2D(tSoil, w2 * 0.25).rgb) * 0.5 / uAvgSoil * soil;
     d /= max(green + asph + pave + soil, 1e-3);
+    d = mix(vec3(1.0), d, 0.75);
     diffuseColor.rgb *= mix(vec3(1.0), clamp(d, 0.4, 1.8), fade * (1.0 - waterW));
   }
 #endif

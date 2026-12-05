@@ -234,15 +234,15 @@ export class World {
   }
 
   evictPacks() {
-    if (this.packs.size <= 14) return;
+    if (this.packs.size <= 9) return;
     const m = this.man, reg = m.region * m.tile;
     const far = [...this.packs.values()].filter((p) => p.status === 'ok').map((p) => {
       const [i, j] = p.key.split('_').map(Number);
       const x0 = m.x0 + i * reg, y0 = m.y0 + j * reg;
       return [this.distRect(x0, y0, x0 + reg, y0 + reg), p];
-    }).filter(([d]) => d > this.quality.regionLoad * 1.5).sort((a, b) => b[0] - a[0]);
+    }).filter(([d]) => d > this.quality.regionLoad * 1.25).sort((a, b) => b[0] - a[0]);
     for (const [, p] of far) {
-      if (this.packs.size <= 14) break;
+      if (this.packs.size <= 9) break;
       for (const t of [...this.tiles.values()]) {
         if (t.pack !== p.key) continue;
         this.dropBuildings(t); this.dropList(t, 'trees'); this.dropList(t, 'props'); this.dropGround(t);
@@ -325,11 +325,9 @@ export class World {
     this.call({ type: 'ground', tile: { b: t.data.b, r: t.data.r, l: t.data.l, m: t.data.m, p: t.data.p },
       size: this.quality.groundTexPx, nsize: this.nightSize() }).then((res) => {
       t.groundPending = false;
-      if (!this.tiles.has(t.key) || t.d > this.quality.nearGroundDist * 1.3) {
-        res.result.map.close?.(); res.result.night.close?.();
-        return;
-      }
-      this.applyGround(t, res.result.map, res.result.night);
+      if (!this.tiles.has(t.key) || t.d > this.quality.nearGroundDist * 1.3) return;
+      const r = res.result;
+      this.applyGround(t, { data: r.map, size: r.size, rgba: true }, { data: r.night, size: r.nsize, rgba: false });
     }).catch(() => { t.groundPending = false; });
   }
 
@@ -338,7 +336,17 @@ export class World {
     const g = this.terrain.ground;
     const gw = g.x1 - g.x0, gh = g.y1 - g.y0, T = this.man.tile;
     const mk = (img, srgb) => {
-      const tex = new THREE.Texture(img);
+      let tex;
+      if (img && img.data) {
+        tex = new THREE.DataTexture(img.data, img.size, img.size, img.rgba ? THREE.RGBAFormat : THREE.RedFormat);
+        tex.generateMipmaps = true;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.unpackAlignment = 1;
+        tex.onUpdate = () => { tex.image.data = null; tex.onUpdate = null; }; // pixels já estão na GPU
+      } else {
+        tex = new THREE.Texture(img);
+      }
       tex.flipY = false;
       tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       tex.anisotropy = this.aniso;
@@ -358,11 +366,7 @@ export class World {
     if (!t.ground) return;
     const c = this.chunks.get(this.chunkKeyOfTile(t));
     if (c && c.mesh && c.mesh.material === t.ground.mat) c.mesh.material = this.baseMat;
-    for (const k of ['map', 'night']) {
-      const img = t.ground[k].image;
-      t.ground[k].dispose();
-      img && img.close && img.close();
-    }
+    for (const k of ['map', 'night']) t.ground[k].dispose();
     t.ground.mat.dispose();
     t.ground = null;
   }

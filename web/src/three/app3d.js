@@ -139,6 +139,7 @@ export class App3D {
     const az = 160 * DEG, el = 30 * DEG, dist = 780;
     this.camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * dist, tgt.y + Math.sin(el) * dist, tgt.z - Math.cos(az) * Math.cos(el) * dist);
     this.orbit.update();
+    this.resetLift();
     await Promise.all([
       this.landmarks.loadInitial((f) => onProgress(0.3 + 0.4 * f)),
       this.world.settle(tgt.x, -tgt.z, 300).then(() => onProgress(0.9)),
@@ -230,9 +231,18 @@ export class App3D {
       const t = this.orbit.target;
       const dir = new THREE.Vector3().subVectors(t, cam.position).setY(0).normalize();
       const g = this.terrain.height(t.x, -t.z);
-      cam.position.set(t.x - dir.x * 25, 0, t.z - dir.z * 25);
+      // começa 10 m à frente da primeira parede de monumento entre a câmera e o alvo (nunca dentro dele)
+      let back = 25;
+      this.ray = this.ray || new THREE.Raycaster();
+      const from = new THREE.Vector3(t.x - dir.x * 250, g + 2, t.z - dir.z * 250);
+      this.ray.set(from, dir);
+      this.ray.near = 0;
+      this.ray.far = 250;
+      const hit = this.ray.intersectObject(this.landmarks.group, true)[0];
+      if (hit) back = Math.min(Math.max(250 - hit.distance + 28, 20), 170);
+      cam.position.set(t.x - dir.x * back, 0, t.z - dir.z * back);
       cam.position.y = this.terrain.height(cam.position.x, -cam.position.z) + 1.7;
-      cam.lookAt(t.x, g + 4, t.z);
+      cam.lookAt(t.x, g + 7, t.z);
       this.orbit.enabled = false;
     } else {
       this.plc.unlock();
@@ -246,6 +256,7 @@ export class App3D {
       this.orbit.target.copy(t);
       this.orbit.enabled = true;
       this.orbit.update();
+      this.resetLift();
     }
     this.mode = mode;
     this.anim = null;
@@ -255,10 +266,13 @@ export class App3D {
     this.hours = h;
     const night = this.sky.setTime(h);
     this.night = night;
-    this.uniforms.uNight.value = night;
-    this.landmarks?.setNight(night);
-    this.kits?.props.setNight(night);
-    this.renderer.toneMappingExposure = 0.58 + 0.55 * night;
+    // luzes noturnas compensadas pela exposição automática (não estouram quando a cena escurece)
+    const g = night * this.sky.emissiveGain;
+    this.uniforms.uNight.value = g;
+    this.landmarks?.setNight(g);
+    this.kits?.props.setNight(g);
+    this.renderer.toneMappingExposure = this.sky.exposure;
+    this.bloom.threshold = 0.9 * (0.6 / this.sky.exposure);
     this.bloom.enabled = this.quality.bloom && night > 0.05;
   }
 
@@ -298,13 +312,54 @@ export class App3D {
     const r = it.ref;
     const torre = it.kind === 'torre';
     const c = this.focusOf(it);
-    if (torre) c.y = it.group.position.y + it.top * 0.4;
+    const bb = r.modelo.bbox;
+    const W = Math.hypot(bb[1][0] - bb[0][0], bb[1][1] - bb[0][1]);
+    const H = Math.max(2, bb[1][2] - Math.max(bb[0][2], -1));
+    if (torre) c.y = it.group.position.y + H * 0.45;
     const az = (r.fachada_azimute ?? (torre ? 205 : 160)) * DEG;
-    const dist = clamp(it.size * (torre ? 1.5 : 1.2), 40, 650);
-    const el = (torre ? 10 : 22) * DEG;
-    const pos = new THREE.Vector3(c.x + Math.sin(az) * Math.cos(el) * dist, c.y + Math.sin(el) * dist, c.z - Math.cos(az) * Math.cos(el) * dist);
+    const vf = (this.camera.fov / 2) * DEG;
+    const hf = Math.atan(Math.tan(vf) * this.camera.aspect);
+    const tall = H > W * 0.9;
+    const el = (torre ? 8 : tall ? 12 : 24) * DEG;
+    // distância para caber no quadro + meia profundidade (a fachada fica à frente do centro)
+    const dx = bb[1][0] - bb[0][0], dy = bb[1][1] - bb[0][1];
+    const depth = Math.abs(dx * Math.sin(az)) + Math.abs(dy * Math.cos(az));
+    const front = Math.abs(dx * Math.cos(az)) + Math.abs(dy * Math.sin(az));
+    const dist = clamp(Math.max((H * 0.6) / Math.tan(vf), (front * 0.62) / Math.tan(hf), 24) + depth * 0.5, 28, 560);
+    const posFor = (a) => new THREE.Vector3(c.x + Math.sin(a) * Math.cos(el) * dist, c.y + Math.sin(el) * dist, c.z - Math.cos(a) * Math.cos(el) * dist);
+    // gira em torno do monumento até a vista ficar livre de outros monumentos e do relevo
+    let pos = posFor(az);
+    for (const off of [0, 35, -35, 70, -70, 110, -110, 180]) {
+      const a = az + off * DEG;
+      const p = posFor(a);
+      // pé da fachada voltada para a câmera: é o que um objeto à frente esconderia primeiro
+      const half = (Math.abs(dx * Math.sin(a)) + Math.abs(dy * Math.cos(a))) * 0.45;
+      const foot = new THREE.Vector3(c.x + Math.sin(a) * half, it.group.position.y + Math.min(2, H * 0.15), c.z - Math.cos(a) * half);
+      if (this.clearView([c, foot], p, it.group)) { pos = p; break; }
+    }
     pos.y = Math.max(pos.y, this.terrain.height(pos.x, -pos.z) + 4);
     this.animateTo(pos, c, instant ? 0 : 2.0);
+    return true;
+  }
+
+  // a câmera em `to` enxerga os pontos `froms` do monumento `own` sem relevo nem outro monumento no caminho?
+  clearView(froms, to, own) {
+    const inside = (o) => { for (let p = o; p; p = p.parent) if (p === own) return true; return false; };
+    this.ray = this.ray || new THREE.Raycaster();
+    const q = new THREE.Vector3();
+    for (const from of froms) {
+      const dir = to.clone().sub(from);
+      const len = dir.length();
+      dir.divideScalar(len);
+      for (let k = 2; k <= 16; k++) {
+        q.copy(from).addScaledVector(dir, (len * k) / 16);
+        if (this.terrain.height(q.x, -q.z) > q.y - 1.5) return false;
+      }
+      this.ray.set(from, dir);
+      this.ray.near = 0;
+      this.ray.far = len;
+      if (this.ray.intersectObject(this.landmarks.group, true).some((h) => !inside(h.object))) return false;
+    }
     return true;
   }
 
@@ -324,6 +379,7 @@ export class App3D {
       this.orbit.target.copy(target);
       this.orbit.update();
       this.anim = null;
+      this.resetLift();
       return;
     }
     const from = this.camera.position.clone(), fromT = this.orbit.target.clone();
@@ -360,12 +416,17 @@ export class App3D {
       cam.position.y += Math.sin(Math.PI * t) * a.arc;
       this.orbit.target.lerpVectors(a.fromT, a.toT, e);
       cam.lookAt(this.orbit.target);
-      if (t >= 1) { this.anim = null; this.orbit.update(); }
+      if (t >= 1) { this.anim = null; this.orbit.update(); this.resetLift(); }
     } else if (this.mode === 'orbit') {
       this.orbit.update();
       const t = this.orbit.target;
-      const dy = (this.terrain.height(t.x, -t.z) - t.y) * 0.12;
-      if (Math.abs(dy) > 1e-3 && !this.orbitBusy()) { t.y += dy; cam.position.y += dy; }
+      const moved = this.lastT ? Math.hypot(t.x - this.lastT.x, t.z - this.lastT.z) : 0;
+      if (moved > 0.01) {
+        this.lift *= Math.max(0, 1 - moved / 400);
+        const dy = (this.terrain.height(t.x, -t.z) + this.lift - t.y) * 0.25;
+        t.y += dy; cam.position.y += dy;
+      }
+      this.lastT = (this.lastT || new THREE.Vector3()).copy(t);
     } else {
       this.walk(dt);
     }
@@ -407,7 +468,11 @@ export class App3D {
     }
   }
 
-  orbitBusy() { return false; }
+  resetLift() {
+    const t = this.orbit.target;
+    this.lift = t.y - this.terrain.height(t.x, -t.z);
+    this.lastT = t.clone();
+  }
 
   walk(dt) {
     const k = this.keys;
@@ -427,9 +492,10 @@ export class App3D {
   stats() {
     const i = this.renderer.info;
     const w = this.world.info();
-    const mem = performance.memory ? ` · ${Math.round(performance.memory.usedJSHeapSize / 1048576)} MB JS` : '';
+    // performance.memory é arredondado e quase nunca atualizado pelo Chrome: mostra os recursos na GPU
     return `${Math.round(this.fps)} fps · ${i.render.calls} chamadas · ${Math.round(i.render.triangles / 1000)} mil triângulos · ` +
-      `${w.buildings.toLocaleString('pt-BR')} edifícios · ${w.trees.toLocaleString('pt-BR')} árvores${mem}`;
+      `${w.buildings.toLocaleString('pt-BR')} edifícios · ${w.trees.toLocaleString('pt-BR')} árvores · ` +
+      `${i.memory.geometries} geometrias · ${i.memory.textures} texturas na GPU`;
   }
 
   select(id) { this.labels.select(id); }

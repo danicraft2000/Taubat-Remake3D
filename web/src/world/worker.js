@@ -7,9 +7,13 @@ import { paintTile, paintNight } from '../three/groundPainter.js';
 let terrain = null;
 let man = null;
 
-async function bitmapOf(canvas) {
-  if (canvas.transferToImageBitmap) return canvas.transferToImageBitmap();
-  return createImageBitmap(canvas);
+function pixelsOf(canvas, channels) {
+  const { width, height } = canvas;
+  const rgba = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+  if (channels === 4) return new Uint8Array(rgba.buffer);
+  const out = new Uint8Array(width * height);
+  for (let i = 0, j = 0; i < out.length; i++, j += 4) out[i] = rgba[j];
+  return out;
 }
 
 self.onmessage = async (e) => {
@@ -28,9 +32,9 @@ self.onmessage = async (e) => {
       return;
     }
     if (m.type === 'ground') {
-      const map = await bitmapOf(paintTile(m.tile, m.size, man));
-      const night = await bitmapOf(paintNight(m.tile, m.nsize));
-      self.postMessage({ id: m.id, result: { map, night } }, [map, night]);
+      const map = pixelsOf(paintTile(m.tile, m.size, man), 4);
+      const night = pixelsOf(paintNight(m.tile, m.nsize), 1);
+      self.postMessage({ id: m.id, result: { map, night, size: m.size, nsize: m.nsize } }, [map.buffer, night.buffer]);
     }
   } catch (err) {
     self.postMessage({ id: m.id, error: String(err && err.stack || err) });

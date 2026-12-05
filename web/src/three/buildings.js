@@ -2,16 +2,20 @@
 // (janela por vão de 3 m e pavimento), tinta por edifício e janelas acesas à noite.
 import * as THREE from 'three';
 
+function freeArray() { this.array = null; }
+
 export function meshFromArrays(r, materials) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(r.position, 3));
-  geo.setAttribute('normal', new THREE.BufferAttribute(r.normal, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(r.normal, 3, true));
   geo.setAttribute('uv', new THREE.BufferAttribute(r.uv, 2));
-  geo.setAttribute('color', new THREE.BufferAttribute(r.color, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(r.color, 3, true));
   geo.setAttribute('aCell', new THREE.BufferAttribute(r.cell, 2));
   for (const [start, count, mi] of r.groups) geo.addGroup(start, count, mi);
   geo.computeBoundingSphere();
   geo.computeBoundingBox();
+  // depois do envio à GPU a cópia em memória não é mais usada (os edifícios vizinhos não são clicáveis)
+  for (const a of Object.values(geo.attributes)) a.onUpload(freeArray);
   const mesh = new THREE.Mesh(geo, materials);
   mesh.castShadow = true;
   mesh.receiveShadow = true;

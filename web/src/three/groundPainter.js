@@ -8,8 +8,10 @@ const MARKED = new Set(['primary', 'secondary', 'tertiary', 'trunk', 'motorway']
 const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
 
 export function makeCanvas(size) {
-  return typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size)
+  const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size)
     : Object.assign(document.createElement('canvas'), { width: size, height: size });
+  c.getContext('2d', { willReadFrequently: true });
+  return c;
 }
 
 // Brilho noturno no chão (mapa emissivo): manchas de luz dos postes e das vitrines comerciais.

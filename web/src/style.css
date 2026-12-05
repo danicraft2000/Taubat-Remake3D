@@ -89,3 +89,12 @@ kbd { background: #2a313b; border-radius: 4px; padding: 0 5px; margin: 0 1px; fo
   #controls { max-width: calc(100% - 20px); }
   .brand span { display: none; }
 }
+#info .muted, .muted { color: var(--muted); }
+#info .actions button { background: rgba(242,165,65,0.2); border-color: rgba(242,165,65,0.6); }
+#info .actions button:hover { background: rgba(242,165,65,0.35); }
+#info p { margin: 6px 0; }
+#credits p { margin: 4px 0; font-size: 13px; color: #cfd8e3; }
+.labels { z-index: 0; }
+.lbl.torre .pin { border-color: rgba(122,92,196,0.85); font-size: 11px; }
+.lbl.torre .pin i { background: #7a5cc4; }
+#viewmap .cesium-viewer-bottom { left: 310px; }
