@@ -34,6 +34,8 @@ class DEM:
         r1 = int((self.lat0 - ymin) / RES) + 2
         c0 = int((xmin - self.lon0) / RES) - 2
         c1 = int((xmax - self.lon0) / RES) + 2
+        r0, c0 = max(r0, 0), max(c0, 0)
+        r1, c1 = min(r1, full.shape[0]), min(c1, full.shape[1])
         a = full[r0:r1, c0:c1].astype(np.float32)
         self.raw = a.copy()
         if dtm_filter:

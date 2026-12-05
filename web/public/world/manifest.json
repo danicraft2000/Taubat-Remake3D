@@ -1,0 +1,400 @@
+{
+ "versao": 1,
+ "origem": {
+  "lat": -23.0267,
+  "lon": -45.5559
+ },
+ "tile": 500.0,
+ "region": 4,
+ "x0": -7500.0,
+ "y0": -5500.0,
+ "nx": 28,
+ "ny": 16,
+ "regioes": [
+  {
+   "i": 0,
+   "j": 0,
+   "file": "regions/r_0_0.json",
+   "tiles": 16
+  },
+  {
+   "i": 0,
+   "j": 1,
+   "file": "regions/r_0_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 0,
+   "j": 2,
+   "file": "regions/r_0_2.json",
+   "tiles": 16
+  },
+  {
+   "i": 0,
+   "j": 3,
+   "file": "regions/r_0_3.json",
+   "tiles": 15
+  },
+  {
+   "i": 1,
+   "j": 0,
+   "file": "regions/r_1_0.json",
+   "tiles": 16
+  },
+  {
+   "i": 1,
+   "j": 1,
+   "file": "regions/r_1_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 1,
+   "j": 2,
+   "file": "regions/r_1_2.json",
+   "tiles": 16
+  },
+  {
+   "i": 1,
+   "j": 3,
+   "file": "regions/r_1_3.json",
+   "tiles": 16
+  },
+  {
+   "i": 2,
+   "j": 0,
+   "file": "regions/r_2_0.json",
+   "tiles": 16
+  },
+  {
+   "i": 2,
+   "j": 1,
+   "file": "regions/r_2_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 2,
+   "j": 2,
+   "file": "regions/r_2_2.json",
+   "tiles": 16
+  },
+  {
+   "i": 2,
+   "j": 3,
+   "file": "regions/r_2_3.json",
+   "tiles": 16
+  },
+  {
+   "i": 3,
+   "j": 0,
+   "file": "regions/r_3_0.json",
+   "tiles": 16
+  },
+  {
+   "i": 3,
+   "j": 1,
+   "file": "regions/r_3_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 3,
+   "j": 2,
+   "file": "regions/r_3_2.json",
+   "tiles": 16
+  },
+  {
+   "i": 3,
+   "j": 3,
+   "file": "regions/r_3_3.json",
+   "tiles": 16
+  },
+  {
+   "i": 4,
+   "j": 0,
+   "file": "regions/r_4_0.json",
+   "tiles": 16
+  },
+  {
+   "i": 4,
+   "j": 1,
+   "file": "regions/r_4_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 4,
+   "j": 2,
+   "file": "regions/r_4_2.json",
+   "tiles": 16
+  },
+  {
+   "i": 4,
+   "j": 3,
+   "file": "regions/r_4_3.json",
+   "tiles": 16
+  },
+  {
+   "i": 5,
+   "j": 0,
+   "file": "regions/r_5_0.json",
+   "tiles": 15
+  },
+  {
+   "i": 5,
+   "j": 1,
+   "file": "regions/r_5_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 5,
+   "j": 2,
+   "file": "regions/r_5_2.json",
+   "tiles": 16
+  },
+  {
+   "i": 5,
+   "j": 3,
+   "file": "regions/r_5_3.json",
+   "tiles": 16
+  },
+  {
+   "i": 6,
+   "j": 0,
+   "file": "regions/r_6_0.json",
+   "tiles": 14
+  },
+  {
+   "i": 6,
+   "j": 1,
+   "file": "regions/r_6_1.json",
+   "tiles": 16
+  },
+  {
+   "i": 6,
+   "j": 2,
+   "file": "regions/r_6_2.json",
+   "tiles": 15
+  },
+  {
+   "i": 6,
+   "j": 3,
+   "file": "regions/r_6_3.json",
+   "tiles": 15
+  }
+ ],
+ "terreno": {
+  "arquivo": "terrain.bin",
+  "x0": -8000.0,
+  "y0": -6000.0,
+  "res": 10.0,
+  "w": 1501,
+  "h": 901,
+  "base": 531,
+  "escala": 0.05
+ },
+ "horizonte": {
+  "arquivo": "horizon.bin",
+  "res": 250.0,
+  "n": 321,
+  "base": 518,
+  "escala": 0.5
+ },
+ "classes_via": [
+  "motorway",
+  "trunk",
+  "primary",
+  "secondary",
+  "tertiary",
+  "residential",
+  "unclassified",
+  "living_street",
+  "service",
+  "pedestrian",
+  "footway",
+  "path",
+  "cycleway",
+  "steps",
+  "track",
+  "unknown",
+  "standard_gauge"
+ ],
+ "larguras_via": {
+  "motorway": 11.0,
+  "trunk": 11.0,
+  "primary": 12.0,
+  "secondary": 10.0,
+  "tertiary": 8.5,
+  "residential": 7.0,
+  "unclassified": 6.5,
+  "living_street": 5.5,
+  "service": 4.5,
+  "pedestrian": 6.0,
+  "footway": 2.2,
+  "path": 1.6,
+  "cycleway": 2.5,
+  "steps": 2.0,
+  "track": 3.5,
+  "unknown": 6.0,
+  "standard_gauge": 3.2
+ },
+ "bairros": [
+  {
+   "nome": "Cataguá",
+   "x": -519.9,
+   "y": -5133.9,
+   "z": 628.8,
+   "area_km2": 5.68
+  },
+  {
+   "nome": "Piracangaguá",
+   "x": -5103.5,
+   "y": -4015.5,
+   "z": 581.0,
+   "area_km2": 30.91
+  },
+  {
+   "nome": "São Gonçalo",
+   "x": -3043.9,
+   "y": -2845.8,
+   "z": 615.6,
+   "area_km2": 2.88
+  },
+  {
+   "nome": "Caixa d'Água",
+   "x": -1047.1,
+   "y": -2725.5,
+   "z": 675.6,
+   "area_km2": 3.16
+  },
+  {
+   "nome": "Belém",
+   "x": 297.0,
+   "y": -2537.8,
+   "z": 598.3,
+   "area_km2": 2.76
+  },
+  {
+   "nome": "Remédios",
+   "x": 3887.5,
+   "y": -2968.9,
+   "z": 584.3,
+   "area_km2": 1.43
+  },
+  {
+   "nome": "Itapecerica",
+   "x": 1690.4,
+   "y": -4361.4,
+   "z": 590.3,
+   "area_km2": 10.11
+  },
+  {
+   "nome": "Cavarucanguera",
+   "x": 1802.1,
+   "y": 1079.6,
+   "z": 583.1,
+   "area_km2": 3.64
+  },
+  {
+   "nome": "Monção",
+   "x": -446.5,
+   "y": 1029.2,
+   "z": 563.9,
+   "area_km2": 1.47
+  },
+  {
+   "nome": "Estiva",
+   "x": -1813.0,
+   "y": 1032.1,
+   "z": 563.6,
+   "area_km2": 1.87
+  },
+  {
+   "nome": "Centro",
+   "x": -140.9,
+   "y": 252.9,
+   "z": 578.6,
+   "area_km2": 3.23
+  },
+  {
+   "nome": "Lavadouro de Areia",
+   "x": -2073.2,
+   "y": -142.3,
+   "z": 569.5,
+   "area_km2": 0.45
+  },
+  {
+   "nome": "Itaim",
+   "x": 3246.0,
+   "y": -581.1,
+   "z": 598.4,
+   "area_km2": 11.17
+  },
+  {
+   "nome": "Imaculada Conceição",
+   "x": 1030.9,
+   "y": -1576.4,
+   "z": 647.6,
+   "area_km2": 1.39
+  },
+  {
+   "nome": "Santa Luzia",
+   "x": -1313.6,
+   "y": -1151.8,
+   "z": 590.8,
+   "area_km2": 0.55
+  },
+  {
+   "nome": "Alto de São Pedro",
+   "x": 1231.7,
+   "y": -358.5,
+   "z": 592.8,
+   "area_km2": 0.79
+  },
+  {
+   "nome": "Independência",
+   "x": -2976.0,
+   "y": -1242.0,
+   "z": 583.8,
+   "area_km2": 4.25
+  },
+  {
+   "nome": "Quiririm",
+   "x": -7064.9,
+   "y": -1635.6,
+   "z": 567.6,
+   "area_km2": 129.06
+  },
+  {
+   "nome": "Pinhão",
+   "x": -5416.6,
+   "y": 966.6,
+   "z": 553.8,
+   "area_km2": 4.09
+  },
+  {
+   "nome": "Barranco",
+   "x": -2887.3,
+   "y": 1790.2,
+   "z": 556.6,
+   "area_km2": 9.15
+  },
+  {
+   "nome": "Una",
+   "x": 4507.7,
+   "y": 2499.0,
+   "z": 591.9,
+   "area_km2": 11.63
+  }
+ ],
+ "estatisticas": {
+  "edificios": {
+   "osm_h": 10,
+   "osm_floors": 104,
+   "estimada": 102394,
+   "excluidas": 23
+  },
+  "arvores_osm": 364,
+  "arvores_estimadas": 109370,
+  "postes_osm": 24,
+  "postes_estimados": 26304
+ },
+ "atribuicao": "© colaboradores do OpenStreetMap (ODbL) via Overture Maps; contornos complementares Google Open Buildings (CC BY 4.0) e Microsoft ML Buildings (ODbL); relevo Copernicus DEM GLO-30 © DLR/Airbus/ESA"
+}
