@@ -272,18 +272,18 @@
  "alto-do-cristo": {
   "id": "alto-do-cristo",
   "arquivo": "models/alto-do-cristo.gltf",
-  "triangulos": 4632,
+  "triangulos": 4760,
   "arquivo_lod1": "models/alto-do-cristo.lod1.gltf",
-  "triangulos_lod1": 2320,
+  "triangulos_lod1": 2448,
   "bbox": [
    [
-    -11.94,
-    -7.9,
+    -13.99,
+    -13.99,
     -3.58
    ],
    [
-    7.9,
-    12.45,
+    13.99,
+    13.99,
     15.73
    ]
   ],
@@ -317,7 +317,7 @@
    [
     2.77,
     2.77,
-    8.63
+    8.69
    ]
   ],
   "modulo": "lobato",

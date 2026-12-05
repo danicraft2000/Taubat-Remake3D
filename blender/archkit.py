@@ -478,6 +478,9 @@ class Part:
     # -- finalização
     def to_object(self, coll=None):
         bm = self.bm
+        # Faces criadas com faces.new() ficam com normal (0, 0, 0) até normal_update(): sem isto a
+        # projeção UV abaixo pulava todas as faces (UV constante = textura de um texel só).
+        bm.normal_update()
         # UV planar por face (metros / ladrilho)
         mats = [material(m) for m in self.mats]
         for f in bm.faces:
@@ -497,6 +500,7 @@ class Part:
                 p = l.vert.co
                 l[self.uv].uv = (p.dot(t) / tile, p.dot(b) / tile)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        bm.normal_update()
         # arestas vivas entre faces suaves com ângulo grande
         for e in bm.edges:
             if len(e.link_faces) == 2:

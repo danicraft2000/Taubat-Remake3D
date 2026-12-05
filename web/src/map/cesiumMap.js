@@ -136,11 +136,9 @@ export async function createMap(container, { data, man, terrain, overview, onSel
     });
   }
   // modelos leves (mesmos glTF do modo 3D; eixo Y para cima -> Leste/Norte/Cima).
-  // Sem atributo TANGENT o Cesium aplica o mapa de normais de forma errada (fachadas escuras, como metal):
-  // na escala do mapa basta a normal geométrica. O brilho noturno das janelas também fica desligado de dia.
+  // O mapa fica sempre de dia: desliga o brilho noturno (vitrais, letreiros, janelas) dos materiais.
   const mapShader = new Cesium.CustomShader({
     fragmentShaderText: `void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
-      material.normalEC = normalize(fsInput.attributes.normalEC);
       material.emissive = vec3(0.0);
     }`,
   });

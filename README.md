@@ -44,8 +44,8 @@ npm run preview    # serve o build em http://localhost:4173
 ### Computadores com 8 GB de RAM
 
 O perfil **Automático** escolhe **Média** em computadores com 8 GB e **Baixa** em celulares ou máquinas com 4 GB. O perfil pode ser trocado na barra inferior.
-- No pior caso medido (renderização por software, com a memória de vídeo também na RAM), o navegador inteiro ocupa 1,3–1,5 GB.
-- O carregamento inicial baixa ~15 MB.
+- No pior caso medido (renderização por software, com a memória de vídeo também na RAM), o navegador inteiro ocupa 1,45–1,55 GB.
+- O carregamento inicial baixa ~16 MB.
 - O resto da cidade vem aos poucos, conforme a câmera se move.
 - O CesiumJS só é baixado quando o modo Mapa é aberto.
 

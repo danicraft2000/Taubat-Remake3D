@@ -134,6 +134,7 @@ Parques, praças, gramados, matas, cemitérios, áreas industriais e água vêm 
 - **Cada monumento** tem um script (`blender/monumentos/*.py`). Ele parte do contorno OSM em coordenadas locais e das fotografias, e a fachada principal fica voltada para o azimute medido (`fachada_azimute`).
 - **Materiais PBR** usam três mapas (albedo, normal e ORM: oclusão, rugosidade e metal), gerados por código em `tools/make_textures.py`.
   - As texturas são originais e repetíveis, com tamanho de ladrilho em metros.
+  - O UV é uma projeção planar por face: metros divididos pelo ladrilho da textura, com `v` subindo a água nos telhados. Atlas de fachada, mostrador do relógio e letreiros têm UV próprio.
   - Os modelos referenciam as mesmas texturas, carregadas uma vez só no app.
 - **LOD.** O modelo detalhado (LOD0) tem todos os elementos. A versão leve (LOD1) mantém só o volume, os telhados e as fachadas principais, sem esquadrias, ornamentos e gradis.
   - O app carrega o LOD1 de todos os monumentos na abertura.
@@ -143,7 +144,7 @@ Parques, praças, gramados, matas, cemitérios, áreas industriais e água vêm 
   - quantização (`KHR_mesh_quantization`);
   - `EXT_meshopt_compression`.
 
-  Ao todo são 330 mil triângulos em LOD0 e 37 mil em LOD1, com 4,5 MB de geometria.
+  Ao todo são 330 mil triângulos em LOD0 e 37 mil em LOD1, com 8,9 MB de geometria. O UV fica em `float`, porque o glTF-Transform só quantiza UV dentro de [0, 1] e as texturas repetem em metros.
 - **Partes estimadas.** `index.json` registra o que o modelo estimou. `tools/export_web_data.py` soma isso ao cadastro, e o resultado aparece na ficha.
 
 ## 7. Renderização (Three.js r187)
@@ -198,14 +199,14 @@ Parques, praças, gramados, matas, cemitérios, áreas industriais e água vêm 
 - Medições no perfil Média com renderizador por software (SwiftShader, o pior caso, em que a memória de vídeo também fica na RAM), visitando seis pontos da cidade:
   - ~200–590 *draw calls* e 0,7–1,3 milhão de triângulos por quadro;
   - até 63 mil edifícios e 5–15 mil árvores ativos;
-  - heap JavaScript de **25–30 MB** após a coleta de lixo;
-  - processo da página com 320–480 MB e processo de GPU com 750–860 MB;
-  - **total do navegador entre 1,3 e 1,5 GB**, menos de 20 % de uma máquina de 8 GB.
+  - heap JavaScript de **27–32 MB** após a coleta de lixo;
+  - processo da página com 340–490 MB e processo de GPU com 760–920 MB;
+  - **total do navegador entre 1,45 e 1,55 GB**, menos de 20 % de uma máquina de 8 GB.
 
   Com GPU dedicada, a parte "de GPU" vai para a memória de vídeo.
 - A barra de status mostra quadros por segundo, *draw calls*, triângulos e geometrias e texturas na GPU. Ela não mostra o heap: `performance.memory` do Chrome é arredondado e quase nunca atualizado.
-- Download inicial: ~15 MB sem compressão do servidor, entre JS, relevo, texturas, LOD1 dos monumentos e os pacotes em volta da câmera. O resto vem sob demanda.
-- O site estático completo tem ~48 MB, incluindo os ~13 MB do CesiumJS.
+- Download inicial: ~16 MB, entre JS, relevo, texturas, LOD1 dos monumentos (mais o LOD0 dos que estão perto da câmera) e os pacotes em volta. O resto vem sob demanda.
+- O site estático completo tem ~52 MB, incluindo os ~13 MB do CesiumJS.
 - O mapa (CesiumJS, 5 MB de JS) só é baixado quando o usuário abre o modo Mapa.
 
 ## 10. Mapa (CesiumJS)
@@ -217,7 +218,7 @@ O modo Mapa não depende de serviços externos:
 - **Conteúdo:** marcadores coloridos por status, as torres do Alto São Pedro, os nomes dos bairros e os modelos LOD1 dos monumentos na posição georreferenciada.
   - Os nomes dos monumentos aparecem de perto (< 2,6 km), ao passar o mouse e no monumento selecionado. Vistos de longe, eles se sobreporiam no centro.
   - Os modelos são carregados com `upAxis: Y` e `forwardAxis: X`, porque o glTF já está em (leste, cima, sul).
-  - Sem atributo de tangente, o Cesium aplica errado o mapa de normais e as fachadas ficam escuras como metal. Por isso o mapa usa a normal geométrica (um `CustomShader`), e a iluminação fica fixa às 10h30.
+  - A iluminação fica fixa às 10h30, e um `CustomShader` desliga o brilho noturno (vitrais, letreiros, janelas) dos materiais.
   - A imagem de visão geral tem moldura transparente: o Cesium estica a borda da imagem além do seu retângulo.
 - **Navegação:** clicar num marcador abre a ficha, e "Explorar em 3D" leva à mesma posição na cena Three.js.
 
