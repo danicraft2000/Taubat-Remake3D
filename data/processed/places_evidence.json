@@ -1,0 +1,470 @@
+[
+ {
+  "id": "db76069b-a2c7-40fa-b383-5f766167ebfe",
+  "name": "Prefeitura Municipal de Taubaté",
+  "lon": -45.56549009,
+  "lat": -23.03108664,
+  "address": "Av. Tiradentes, 520",
+  "postcode": "12030-180",
+  "confidence": 0.994,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "76682e38-8f82-4cf1-93b8-a0adbdafce66",
+  "name": "Auditório Bom Conselho",
+  "lon": -45.566605966529,
+  "lat": -23.031833203131,
+  "address": "",
+  "postcode": "",
+  "confidence": 0.645,
+  "category": "event_venue",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "59f6aa2d-c393-41ee-8eb4-cebbc52864ed",
+  "name": "Câmara Municipal",
+  "lon": -45.5534959,
+  "lat": -23.0332193,
+  "address": "Rua Itanhaém, 37",
+  "postcode": "12010-340",
+  "confidence": 0.563,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "809434ad-60f6-4ac0-bf8e-94893297be22",
+  "name": "Santuário Diocesano de Santa Teresinha",
+  "lon": -45.56071193,
+  "lat": -23.03189398,
+  "address": "Praça Santa Terezinha",
+  "postcode": "12010-130",
+  "confidence": 0.987,
+  "category": "christian_place_of_worship",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "89d7011d-7939-4d9c-b8e7-5579b47ad1db",
+  "name": "Record tv",
+  "lon": -45.54561847,
+  "lat": -23.03601283,
+  "address": "R. Maria Francisca Marcondes, 45",
+  "postcode": "12082-320",
+  "confidence": 0.501,
+  "category": "social_or_community_service",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "900d1ece-6de0-4184-bde5-c1beee7cf0a7",
+  "name": "Rádio Metropolitana",
+  "lon": -45.54490711,
+  "lat": -23.03644231,
+  "address": "R. José Giglio, 125",
+  "postcode": "12082-560",
+  "confidence": 0.959,
+  "category": "radio_station",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "19f76dd2-7530-4731-8a9e-9511b13fa270",
+  "name": "Via Vale Garden Shopping",
+  "lon": -45.60497442,
+  "lat": -23.0531887,
+  "address": "Av. Dom Pedro I, 7181",
+  "postcode": "12091-000",
+  "confidence": 0.997,
+  "category": "shopping_mall",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "f8423035-2bee-414f-953a-f32cfe042261",
+  "name": "Havan",
+  "lon": -45.604692,
+  "lat": -23.053749,
+  "address": "Avenida Dom Pedro I, 7101",
+  "postcode": "12091-000",
+  "confidence": 0.952,
+  "category": "department_store",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "0bba337e-ea36-40d7-b9f3-1b5b103fa847",
+  "name": "Prefeitura Municipal de Taubaté",
+  "lon": -45.5215062,
+  "lat": -23.05125984,
+  "address": "Alameda Nair Unger Siqueira, 628",
+  "postcode": "12086-090",
+  "confidence": 0.637,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "c0500f2c-0c65-463c-94cf-7d141794872b",
+  "name": "Museu Mazzaropi",
+  "lon": -45.52908355,
+  "lat": -23.04525021,
+  "address": "Estr. Amácio Mazaropi, 249",
+  "postcode": "12086-020",
+  "confidence": 0.996,
+  "category": "museum",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "e9befe0a-6cfa-4af4-86dc-0592740be3b5",
+  "name": "Parque Vale do Itaim",
+  "lon": -45.53380879,
+  "lat": -23.0372587,
+  "address": "R. José de Lima, 450",
+  "postcode": "12081-340",
+  "confidence": 0.982,
+  "category": "park",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "be0c4f40-511b-4c20-aad0-9688d91fdfca",
+  "name": "Instituto Mazzaropi",
+  "lon": -45.54173,
+  "lat": -23.07632,
+  "address": "Estrada Municipal Amácio Mazzaropi, 249",
+  "postcode": "12086-020",
+  "confidence": 0.542,
+  "category": "museum",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "048d8649-860e-4567-b117-90abcc2f2333",
+  "name": "Prefeitura Municipal de Taubaté",
+  "lon": -45.62113376,
+  "lat": -23.03017059,
+  "address": "Rua João Botossi, 151",
+  "postcode": "12043-265",
+  "confidence": 0.502,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "da22eac5-87e3-4220-bc7c-f222246435b8",
+  "name": "Prefeitura Municipal de Taubaté",
+  "lon": -45.54727356,
+  "lat": -23.03017564,
+  "address": "Rua Belmiro das Chagas, 100",
+  "postcode": "12053-350",
+  "confidence": 0.66,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "6db78eed-581c-4443-8b25-8f4f4ef719cc",
+  "name": "Prefeitura Municipal de Taubaté",
+  "lon": -45.55277621,
+  "lat": -23.02825908,
+  "address": "Praça Doutor Paula de Toledo, 50",
+  "postcode": "12010-050",
+  "confidence": 0.543,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "486872a3-faf7-4d66-942f-20abdf18999e",
+  "name": "Mercado Municipal de Taubaté",
+  "lon": -45.55345436,
+  "lat": -23.02747458,
+  "address": "Praça Dr. Paula de Tolêdo, 50",
+  "postcode": "12010-050",
+  "confidence": 0.976,
+  "category": "farmers_market",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "b06c48a7-8f45-46fc-a667-36eb1fa38f4a",
+  "name": "Taubaté Shopping Center",
+  "lon": -45.581926587924,
+  "lat": -23.02394359403,
+  "address": "Avenida Charles Schnneider, 1700",
+  "postcode": "12040-001",
+  "confidence": 0.996,
+  "category": "shopping_mall",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "a18c457b-9b19-4140-8436-b04a2c17253d",
+  "name": "TV Band Vale",
+  "lon": -45.58125825629426,
+  "lat": -23.024658851363977,
+  "address": "Avenida Charles Schnneider, 1700",
+  "postcode": "12040-001",
+  "confidence": 0.911,
+  "category": "media_service",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "67acdb83-03d1-447a-bee9-2bb15df0c98e",
+  "name": "Tv Vanguarda",
+  "lon": -45.553757,
+  "lat": -23.02445,
+  "address": "Rua Duque de Caxias, 74",
+  "postcode": "12020-050",
+  "confidence": 0.531,
+  "category": "media_service",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "641828e0-4afc-4169-b4a7-9e3084207c91",
+  "name": "Havan",
+  "lon": -45.56504,
+  "lat": -23.02422,
+  "address": "Praça Monsenhor Silva Barros, 16 - Centro",
+  "postcode": "12020-070",
+  "confidence": 0.79,
+  "category": "superstore",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "57ce9e05-08a7-499c-a8bd-1928f4d81006",
+  "name": "Ginásio da CTI",
+  "lon": -45.56861408,
+  "lat": -23.02518437,
+  "address": "Av. José Roberto Bueno de Mattos",
+  "postcode": "12050-020",
+  "confidence": 0.967,
+  "category": "sport_or_fitness_facility",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "f5e6db38-0056-43c4-850c-901db66dc4cd",
+  "name": "Mirante do Parque do Itaim",
+  "lon": -45.525739,
+  "lat": -23.025612,
+  "address": "",
+  "postcode": "",
+  "confidence": 0.606,
+  "category": "historic_site",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "42828ce0-61fc-41b1-b5e2-c2b4532790ea",
+  "name": "Parque do Itaim",
+  "lon": -45.52400859,
+  "lat": -23.02531525,
+  "address": "Estr. Mun. Prof. Dr. José Luís Cembraneli, 2775",
+  "postcode": "12081-010",
+  "confidence": 0.976,
+  "category": "park",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "62a51898-99bf-44e6-8ceb-97bfbb328a72",
+  "name": "Catedral Diocesana De Taubaté",
+  "lon": -45.55600167,
+  "lat": -23.02631654,
+  "address": "r 070, R. Carneiro de Souza, 136",
+  "postcode": "12010-070",
+  "confidence": 0.982,
+  "category": "christian_place_of_worship",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "df4cb669-e0fd-4977-9d81-00646b75739e",
+  "name": "Prefeitura Municipal de Taubaté",
+  "lon": -45.55447133,
+  "lat": -23.02648891,
+  "address": "Rua Doutor Pedro Costa, 164",
+  "postcode": "12010-160",
+  "confidence": 0.428,
+  "category": "government_office",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "ac9751d3-389f-443d-a318-b4e46939927b",
+  "name": "CTI Torre do Relógio",
+  "lon": -45.5656792,
+  "lat": -23.02632459,
+  "address": "Praça Felix Guisard",
+  "postcode": "12020-350",
+  "confidence": 0.774,
+  "category": "historic_site",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "41f7c536-c5eb-47b0-a215-8104c38e2f9b",
+  "name": "Teatro Metrópole Taubaté",
+  "lon": -45.55531318796372,
+  "lat": -23.02592005810045,
+  "address": "Rua Duque de Caxias, 312",
+  "postcode": "12020-050",
+  "confidence": 0.969,
+  "category": "theatre_venue",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "3b64d49b-e398-4a1a-984b-b07b3745007b",
+  "name": "Catedral São Francisco das Chagas",
+  "lon": -45.55585486,
+  "lat": -23.02661137,
+  "address": "Praça Dom Epaminondas, 30",
+  "postcode": "12010-020",
+  "confidence": 0.989,
+  "category": "christian_place_of_worship",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "ec9a3807-834f-4cff-80aa-037281e9ecdb",
+  "name": "Convento Santa Clara",
+  "lon": -45.55188208,
+  "lat": -23.02099573,
+  "address": "Praça Anchieta",
+  "postcode": "12020-090",
+  "confidence": 0.977,
+  "category": "religious_organization",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "71372a42-6a93-4fa5-830f-cb1965c7d933",
+  "name": "Sítio do Pica-Pau Amarelo",
+  "lon": -45.564869,
+  "lat": -23.022161,
+  "address": "Avenida Monteiro Lobato, S/N",
+  "postcode": "12050-730",
+  "confidence": 0.939,
+  "category": "arts_and_entertainment",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "eb897ef9-39dd-4f53-a4b2-bd4f941069ae",
+  "name": "Museu Monteiro Lobato",
+  "lon": -45.56461397,
+  "lat": -23.0219182,
+  "address": "Av. Monteiro Lobato, s/n",
+  "postcode": "12050-730",
+  "confidence": 0.922,
+  "category": "museum",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "2ac77f1f-c24e-4566-a80e-156288eb264f",
+  "name": "Sítio do Pica-Pau Amarelo",
+  "lon": -45.56948169999999,
+  "lat": -23.022376700000002,
+  "address": "Avenida Monteiro Lobato, S/N",
+  "postcode": "12050-730",
+  "confidence": 0.797,
+  "category": "arts_and_entertainment",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "9aa7555d-3349-4937-b517-d1f87e2746b6",
+  "name": "Rodoviária Central Taubaté",
+  "lon": -45.55929776653116,
+  "lat": -23.022523038868652,
+  "address": "Av. Grandeiro Guimarães, S/N",
+  "postcode": null,
+  "confidence": 0.85,
+  "category": "public_transit_facility_or_service",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "bee8fc29-6271-4886-83b7-9e5d4d24dedc",
+  "name": "Rodoviária Velha",
+  "lon": -45.55912747,
+  "lat": -23.02263464,
+  "address": "Avenida Grandeiro Guimarães, S/N",
+  "postcode": "12020-130",
+  "confidence": 0.917,
+  "category": "rental_service",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "b6881a02-54a8-43b6-bcdb-b0e2571443d8",
+  "name": "Rodoviária Nova",
+  "lon": -45.536203046575,
+  "lat": -23.020044793643,
+  "address": null,
+  "postcode": null,
+  "confidence": 0.899,
+  "category": "travel_and_transportation",
+  "datasets": [
+   "meta"
+  ]
+ },
+ {
+  "id": "812820cd-17ff-422f-bbc1-cd28504887eb",
+  "name": "Tv Vanguarda",
+  "lon": -45.5493088,
+  "lat": -23.0203214,
+  "address": "Rua Duque de Caxias, 74",
+  "postcode": "12020-050",
+  "confidence": 0.534,
+  "category": "media_service",
+  "datasets": [
+   "meta"
+  ]
+ }
+]

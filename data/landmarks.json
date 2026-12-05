@@ -1,0 +1,4017 @@
+{
+ "projeto": "Taubaté 3D — reconstrução de monumentos e edifícios reais",
+ "gerado_em": "2026-12-05",
+ "fontes": {
+  "osm": "OpenStreetMap © colaboradores do OSM (ODbL 1.0), via Overture Maps release 2026-11-18.0 (AWS Open Data). Overpass API e Nominatim não estavam acessíveis no ambiente de geração.",
+  "contornos_complementares": "Google Open Buildings (CC BY 4.0 / ODbL) e Microsoft ML Buildings (ODbL) via Overture",
+  "registros_poi": "Overture Places (Meta/Microsoft/Foursquare — CDLA-Permissive-2.0), usados só como evidência de endereço",
+  "elevacao": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido no âmbito do COPERNICUS pela União Europeia e ESA"
+ },
+ "sistema_local": {
+  "descricao": "plano tangente local (Leste-Norte), metros",
+  "origem_lat": -23.0267,
+  "origem_lon": -45.5559,
+  "origem_altitude_m": 582.9
+ },
+ "referencias": [
+  {
+   "id": "mercado-municipal",
+   "nome": "Mercado Municipal de Taubaté",
+   "nome_na_lista": "Mercado Municipal",
+   "categoria": "comércio / patrimônio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 472390109,
+    "versao": 7,
+    "url": "https://www.openstreetmap.org/way/472390109",
+    "nome": "Mercado Municipal de Taubaté",
+    "camada_overture": "buildings",
+    "subtipo": "outbuilding",
+    "classe": "roof",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5538824,
+       -23.0274889
+      ],
+      [
+       -45.5538519,
+       -23.0275331
+      ],
+      [
+       -45.5539442,
+       -23.0276271
+      ],
+      [
+       -45.5534362,
+       -23.0281153
+      ],
+      [
+       -45.55337,
+       -23.0280638
+      ],
+      [
+       -45.5533974,
+       -23.028052
+      ],
+      [
+       -45.5533585,
+       -23.0280252
+      ],
+      [
+       -45.5533937,
+       -23.0279932
+      ],
+      [
+       -45.5533025,
+       -23.0279085
+      ],
+      [
+       -45.5533395,
+       -23.0278747
+      ],
+      [
+       -45.5533022,
+       -23.0278401
+      ],
+      [
+       -45.5533243,
+       -23.0278199
+      ],
+      [
+       -45.5532157,
+       -23.027719
+      ],
+      [
+       -45.5531815,
+       -23.0276873
+      ],
+      [
+       -45.5531624,
+       -23.0277048
+      ],
+      [
+       -45.5530688,
+       -23.0276179
+      ],
+      [
+       -45.553073,
+       -23.0276141
+      ],
+      [
+       -45.553036,
+       -23.0275797
+      ],
+      [
+       -45.5530367,
+       -23.0275098
+      ],
+      [
+       -45.5538647,
+       -23.0267548
+      ],
+      [
+       -45.5539674,
+       -23.0268502
+      ],
+      [
+       -45.5539475,
+       -23.0268683
+      ],
+      [
+       -45.554013,
+       -23.0269292
+      ],
+      [
+       -45.5539997,
+       -23.0269413
+      ],
+      [
+       -45.5540478,
+       -23.026986
+      ],
+      [
+       -45.5539609,
+       -23.0270998
+      ],
+      [
+       -45.5539346,
+       -23.0271489
+      ],
+      [
+       -45.5537533,
+       -23.0273637
+      ],
+      [
+       -45.5538824,
+       -23.0274889
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 7217.4,
+    "comprimento_m": 137.9,
+    "largura_m": 76.5,
+    "eixo_azimute": 134.6
+   },
+   "coordenadas": {
+    "lat": -23.0274453,
+    "lon": -45.5535655,
+    "altitude_terreno_m": 575.7,
+    "local_x_m": 239.29,
+    "local_y_m": -82.53
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Praça Doutora Paula de Toledo",
+      "classe": "residential",
+      "distancia_m": 40.4
+     },
+     {
+      "via": "Rua Newton Câmara Leal Barros",
+      "classe": "residential",
+      "distancia_m": 40.4
+     },
+     {
+      "via": "Rua Coronel Jordão",
+      "classe": "residential",
+      "distancia_m": 49.7
+     },
+     {
+      "via": "Rua Doutor Rebouças de Carvalho",
+      "classe": "tertiary",
+      "distancia_m": 56.6
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "486872a3-faf7-4d66-942f-20abdf18999e",
+     "name": "Mercado Municipal de Taubaté",
+     "lon": -45.55345436,
+     "lat": -23.02747458,
+     "address": "Praça Dr. Paula de Tolêdo, 50",
+     "postcode": "12010-050",
+     "confidence": 0.976,
+     "category": "farmers_market",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 11.8
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 44.6,
+    "largura_m": 119.1,
+    "aresta": [
+     [
+      -45.5530367,
+      -23.0275098
+     ],
+     [
+      -45.5538647,
+      -23.0267548
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Praça Doutora Paula de Toledo (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000497.jpg",
+     "descricao": "Mercado Municipal — cobertura metálica azul escalonada, bancas de frutas"
+    },
+    {
+     "arquivo": "1000000498.jpg",
+     "descricao": "Mercado Municipal — fachada art déco com letreiro 'MERCADO MUNICIPAL'"
+    }
+   ],
+   "evidencias": [
+    "OSM w472390109 'Mercado Municipal de Taubaté' (building=roof, 7.217 m²) — cobertura coerente com a foto da estrutura metálica azul.",
+    "Registro POI 'Mercado Municipal de Taubaté', Praça Dr. Paula de Tolêdo, 50 — o polígono OSM faz frente para a Praça Doutora Paula de Toledo."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "fachadas voltadas para as ruas Coronel Jordão e Bispo Rodovalho (sem foto)",
+    "posição exata da fachada art déco ao longo da frente da praça"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/mercado-municipal.glb"
+   }
+  },
+  {
+   "id": "catedral-sao-francisco-das-chagas",
+   "nome": "Catedral de São Francisco das Chagas",
+   "nome_na_lista": "Catedral São Francisco das Chagas",
+   "categoria": "religioso / patrimônio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 679362332,
+    "versao": 6,
+    "url": "https://www.openstreetmap.org/way/679362332",
+    "nome": "Catedral de São Francisco das Chagas",
+    "camada_overture": "buildings",
+    "subtipo": "religious",
+    "classe": "cathedral",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 625064859,
+     "versao": 5,
+     "url": "https://www.openstreetmap.org/way/625064859",
+     "nome": "Praça Dom Epaminondas",
+     "camada_overture": "land_use",
+     "subtipo": "park",
+     "classe": "park",
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5558089,
+       -23.0265498
+      ],
+      [
+       -45.5558415,
+       -23.0265257
+      ],
+      [
+       -45.5559336,
+       -23.0265992
+      ],
+      [
+       -45.5559948,
+       -23.0265338
+      ],
+      [
+       -45.5560365,
+       -23.0265712
+      ],
+      [
+       -45.5559693,
+       -23.026644
+      ],
+      [
+       -45.5560304,
+       -23.0266839
+      ],
+      [
+       -45.5560177,
+       -23.0267115
+      ],
+      [
+       -45.5561028,
+       -23.0268196
+      ],
+      [
+       -45.5560653,
+       -23.0268651
+      ],
+      [
+       -45.5560133,
+       -23.026904
+      ],
+      [
+       -45.5559123,
+       -23.0268196
+      ],
+      [
+       -45.5558923,
+       -23.0268385
+      ],
+      [
+       -45.5557157,
+       -23.0266146
+      ],
+      [
+       -45.5557101,
+       -23.0265751
+      ],
+      [
+       -45.5556759,
+       -23.0265386
+      ],
+      [
+       -45.5557395,
+       -23.0264933
+      ],
+      [
+       -45.5558089,
+       -23.0265498
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 906.0,
+    "comprimento_m": 53.3,
+    "largura_m": 29.4,
+    "eixo_azimute": 36.1
+   },
+   "coordenadas": {
+    "lat": -23.0266888,
+    "lon": -45.555901,
+    "altitude_terreno_m": 582.9,
+    "local_x_m": -0.1,
+    "local_y_m": 1.24
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Sacramento",
+      "classe": "pedestrian",
+      "distancia_m": 17.6
+     },
+     {
+      "via": "Rua Carneiro de Souza",
+      "classe": "pedestrian",
+      "distancia_m": 41.0
+     },
+     {
+      "via": "Rua Duque de Caxias",
+      "classe": "pedestrian",
+      "distancia_m": 44.6
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "62a51898-99bf-44e6-8ceb-97bfbb328a72",
+     "name": "Catedral Diocesana De Taubaté",
+     "lon": -45.55600167,
+     "lat": -23.02631654,
+     "address": "r 070, R. Carneiro de Souza, 136",
+     "postcode": "12010-070",
+     "confidence": 0.982,
+     "category": "christian_place_of_worship",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 42.5
+    },
+    {
+     "id": "3b64d49b-e398-4a1a-984b-b07b3745007b",
+     "name": "Catedral São Francisco das Chagas",
+     "lon": -45.55585486,
+     "lat": -23.02661137,
+     "address": "Praça Dom Epaminondas, 30",
+     "postcode": "12010-020",
+     "confidence": 0.989,
+     "category": "christian_place_of_worship",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 9.8
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 36.1,
+    "largura_m": 8.2,
+    "aresta": [
+     [
+      -45.5556759,
+      -23.0265386
+     ],
+     [
+      -45.5557395,
+      -23.0264933
+     ]
+    ],
+    "metodo": "aresta voltada para Praça Dom Epaminondas (https://www.openstreetmap.org/way/625064859); fachada numa extremidade do eixo maior (igreja)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000499.jpg",
+     "descricao": "Catedral de São Francisco das Chagas — fachada amarela, duas torres com cúpulas"
+    }
+   ],
+   "evidencias": [
+    "OSM w679362332 'Catedral de São Francisco das Chagas' (building=cathedral, 906 m²).",
+    "Junto à Praça Dom Epaminondas (OSM w625064859); registro POI 'Praça Dom Epaminondas, 30'."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "fachada posterior e abside (foto mostra fachada e lateral esquerda)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/catedral-sao-francisco-das-chagas.glb"
+   }
+  },
+  {
+   "id": "santuario-santa-teresinha",
+   "nome": "Santuário Diocesano de Santa Teresinha",
+   "nome_na_lista": "Santuário Santa Terezinha",
+   "categoria": "religioso / patrimônio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 472390099,
+    "versao": 4,
+    "url": "https://www.openstreetmap.org/way/472390099",
+    "nome": "Santuário Santa Teresinha",
+    "camada_overture": "buildings",
+    "subtipo": "religious",
+    "classe": "church",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 472390095,
+     "versao": 16,
+     "url": "https://www.openstreetmap.org/way/472390095",
+     "nome": "Praça Santa Terezinha",
+     "camada_overture": "land_use",
+     "subtipo": "park",
+     "classe": "park",
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5609142,
+       -23.0316433
+      ],
+      [
+       -45.5609697,
+       -23.0317235
+      ],
+      [
+       -45.5606817,
+       -23.0320325
+      ],
+      [
+       -45.5606066,
+       -23.0319521
+      ],
+      [
+       -45.5609142,
+       -23.0316433
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 500.4,
+    "comprimento_m": 47.8,
+    "largura_m": 11.7,
+    "eixo_azimute": 137.3
+   },
+   "coordenadas": {
+    "lat": -23.0318412,
+    "lon": -45.5607894,
+    "altitude_terreno_m": 588.0,
+    "local_x_m": -501.17,
+    "local_y_m": -569.36
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Praça Santa Terezinha",
+      "classe": "service",
+      "distancia_m": 13.9
+     },
+     {
+      "via": "Rua Marechal Floriano Peixoto",
+      "classe": "secondary",
+      "distancia_m": 54.5
+     },
+     {
+      "via": "Rua Doutor Pedro Costa",
+      "classe": "secondary",
+      "distancia_m": 55.3
+     },
+     {
+      "via": "Rua Quintino Bocaiuva",
+      "classe": "residential",
+      "distancia_m": 57.3
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "809434ad-60f6-4ac0-bf8e-94893297be22",
+     "name": "Santuário Diocesano de Santa Teresinha",
+     "lon": -45.56071193,
+     "lat": -23.03189398,
+     "address": "Praça Santa Terezinha",
+     "postcode": "12010-130",
+     "confidence": 0.987,
+     "category": "christian_place_of_worship",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 9.9
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 317.3,
+    "largura_m": 10.5,
+    "aresta": [
+     [
+      -45.5609142,
+      -23.0316433
+     ],
+     [
+      -45.5609697,
+      -23.0317235
+     ]
+    ],
+    "metodo": "aresta voltada para Praça Santa Terezinha (https://www.openstreetmap.org/way/472390095); fachada numa extremidade do eixo maior (igreja)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000500.jpg",
+     "descricao": "Santuário de Santa Teresinha — neogótico branco com pináculos"
+    }
+   ],
+   "evidencias": [
+    "OSM w472390099 'Santuário Santa Teresinha' (building=church).",
+    "Na Praça Santa Terezinha (OSM w472390095); registro POI 'Praça Santa Terezinha'."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "lado direito e fundos (a foto mostra fachada e lateral esquerda)",
+    "fachada assumida voltada para a praça (noroeste)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/santuario-santa-teresinha.glb"
+   }
+  },
+  {
+   "id": "fabricas-cti",
+   "nome": "Companhia Taubaté Industrial (CTI)",
+   "nome_na_lista": "Fábricas da CTI",
+   "categoria": "industrial / patrimônio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 543912605,
+    "versao": 5,
+    "url": "https://www.openstreetmap.org/way/543912605",
+    "nome": "Companhia Taubaté Industrial",
+    "camada_overture": "buildings",
+    "subtipo": "industrial",
+    "classe": "industrial",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5662819,
+       -23.0264784
+      ],
+      [
+       -45.5665776,
+       -23.026314
+      ],
+      [
+       -45.5676427,
+       -23.026864
+      ],
+      [
+       -45.5673072,
+       -23.0274364
+      ],
+      [
+       -45.5672123,
+       -23.0275673
+      ],
+      [
+       -45.5666824,
+       -23.0273234
+      ],
+      [
+       -45.5664046,
+       -23.0272043
+      ],
+      [
+       -45.5663496,
+       -23.0271873
+      ],
+      [
+       -45.566251,
+       -23.0274368
+      ],
+      [
+       -45.5661833,
+       -23.0274142
+      ],
+      [
+       -45.5662202,
+       -23.0272724
+      ],
+      [
+       -45.5662572,
+       -23.0272213
+      ],
+      [
+       -45.566288,
+       -23.0270002
+      ],
+      [
+       -45.5662819,
+       -23.0264784
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 12113.8,
+    "comprimento_m": 143.0,
+    "largura_m": 126.4,
+    "eixo_azimute": 61.5
+   },
+   "coordenadas": {
+    "lat": -23.0269395,
+    "lon": -45.5668658,
+    "altitude_terreno_m": 582.6,
+    "local_x_m": -1124.02,
+    "local_y_m": -26.52
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Benjamin Constant",
+      "classe": "primary",
+      "distancia_m": 56.9
+     },
+     {
+      "via": "Rua Padre Diogo Antônio Feijó",
+      "classe": "residential",
+      "distancia_m": 69.5
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [],
+   "fachada_principal": {
+    "azimute": 330.8,
+    "largura_m": 125.0,
+    "aresta": [
+     [
+      -45.5665776,
+      -23.026314
+     ],
+     [
+      -45.5676427,
+      -23.026864
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Rua Benjamin Constant (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000501.jpg",
+     "descricao": "Fábrica da CTI — fachada de tijolos com portão central e placa 'Taubaté'"
+    }
+   ],
+   "evidencias": [
+    "OSM w543912605 'Companhia Taubaté Industrial' (building=industrial, 12.114 m²).",
+    "Quadra entre Rua Benjamin Constant, Av. Tiradentes, Rua Padre Diogo Antônio Feijó e Praça Félix Guisard."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "qual trecho da quadra corresponde à fachada da foto (assumido: frente da Rua Benjamin Constant)",
+    "coberturas (sheds) e fachadas não fotografadas"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/fabricas-cti.glb"
+   }
+  },
+  {
+   "id": "teatro-metropole",
+   "nome": "Teatro Metrópole",
+   "nome_na_lista": "Teatro Metrópole",
+   "categoria": "cultura / patrimônio",
+   "status": "provisoria",
+   "confianca": "média",
+   "contorno_fonte": {
+    "dataset": "Google Open Buildings",
+    "overture_id": "225a91a6-bbbc-4323-929d-6c327e3970ab",
+    "licenca": "ODbL-1.0"
+   },
+   "osm": null,
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5549847,
+       -23.0261514
+      ],
+      [
+       -45.5549515,
+       -23.0261165
+      ],
+      [
+       -45.5549821,
+       -23.0260915
+      ],
+      [
+       -45.5548677,
+       -23.0259713
+      ],
+      [
+       -45.5550081,
+       -23.0258568
+      ],
+      [
+       -45.5551557,
+       -23.0260119
+      ],
+      [
+       -45.5549847,
+       -23.0261514
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 460.6,
+    "comprimento_m": 23.4,
+    "largura_m": 22.9,
+    "eixo_azimute": 131.4
+   },
+   "coordenadas": {
+    "lat": -23.0259977,
+    "lon": -45.5550104,
+    "altitude_terreno_m": 583.1,
+    "local_x_m": 91.19,
+    "local_y_m": 77.78
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Duque de Caxias",
+      "classe": "pedestrian",
+      "distancia_m": 11.7
+     },
+     {
+      "via": "Rua Bispo Rodovalho",
+      "classe": "residential",
+      "distancia_m": 16.2
+     },
+     {
+      "via": "Rua Doutor Pedro Costa",
+      "classe": "secondary",
+      "distancia_m": 59.3
+     },
+     {
+      "via": "Rua Marquês do Herval",
+      "classe": "secondary",
+      "distancia_m": 61.8
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "41f7c536-c5eb-47b0-a215-8104c38e2f9b",
+     "name": "Teatro Metrópole Taubaté",
+     "lon": -45.55531318796372,
+     "lat": -23.02592005810045,
+     "address": "Rua Duque de Caxias, 312",
+     "postcode": "12020-050",
+     "confidence": 0.969,
+     "category": "theatre_venue",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 32.2
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 311.4,
+    "largura_m": 22.9,
+    "aresta": [
+     [
+      -45.5550081,
+      -23.0258568
+     ],
+     [
+      -45.5551557,
+      -23.0260119
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Rua Duque de Caxias (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000502.jpg",
+     "descricao": "Teatro Metrópole — sobrado eclético vermelho e branco, nº 312, calçadão"
+    }
+   ],
+   "evidencias": [
+    "Registro POI 'Teatro Metrópole Taubaté', Rua Duque de Caxias, 312 — a foto mostra o número 312 na fachada e o calçadão.",
+    "OSM confirma a Rua Duque de Caxias como via de pedestres (calçadão) no ponto.",
+    "Não há edifício com o nome no OSM (camadas disponíveis). Contorno usado: edifício real (Google Open Buildings) com 22,9 m de frente para o calçadão."
+   ],
+   "pendencias": [
+    "Confirmar no OSM/Overpass (amenity=theatre) ou enviar foto aérea/mapa do lote."
+   ],
+   "partes_estimadas": [
+    "profundidade do edifício e fundos"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/teatro-metropole.glb"
+   }
+  },
+  {
+   "id": "convento-santa-clara",
+   "nome": "Convento de Santa Clara",
+   "nome_na_lista": "Convento Santa Clara",
+   "categoria": "religioso / patrimônio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 1148080882,
+    "versao": 1,
+    "url": "https://www.openstreetmap.org/way/1148080882",
+    "nome": "Igreja Santa Clara",
+    "camada_overture": "buildings",
+    "subtipo": "religious",
+    "classe": "church",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "relation",
+     "id": 15514062,
+     "versao": 2,
+     "url": "https://www.openstreetmap.org/relation/15514062",
+     "nome": "Convento Santa Clara",
+     "camada_overture": "buildings",
+     "subtipo": "religious",
+     "classe": "monastery",
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5516449,
+       -23.0208059
+      ],
+      [
+       -45.5515151,
+       -23.0208658
+      ],
+      [
+       -45.5513999,
+       -23.0206544
+      ],
+      [
+       -45.551381,
+       -23.0206633
+      ],
+      [
+       -45.5513349,
+       -23.0205782
+      ],
+      [
+       -45.5512785,
+       -23.0204746
+      ],
+      [
+       -45.5514271,
+       -23.0204061
+      ],
+      [
+       -45.5514408,
+       -23.0204312
+      ],
+      [
+       -45.5514945,
+       -23.0205299
+      ],
+      [
+       -45.5515935,
+       -23.0207115
+      ],
+      [
+       -45.5516449,
+       -23.0208059
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 787.7,
+    "comprimento_m": 49.7,
+    "largura_m": 17.0,
+    "eixo_azimute": 26.8
+   },
+   "coordenadas": {
+    "lat": -23.0206314,
+    "lon": -45.5514627,
+    "altitude_terreno_m": 580.6,
+    "local_x_m": 454.85,
+    "local_y_m": 672.06
+   },
+   "endereco": {
+    "vias_osm_proximas": [],
+    "bairro": "Centro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "ec9a3807-834f-4cff-80aa-037281e9ecdb",
+     "name": "Convento Santa Clara",
+     "lon": -45.55188208,
+     "lat": -23.02099573,
+     "address": "Praça Anchieta",
+     "postcode": "12020-090",
+     "confidence": 0.977,
+     "category": "religious_organization",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 59.0
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 206.8,
+    "largura_m": 14.9,
+    "aresta": [
+     [
+      -45.5516449,
+      -23.0208059
+     ],
+     [
+      -45.5515151,
+      -23.0208658
+     ]
+    ],
+    "metodo": "aresta voltada para área OSM w479940214 (https://www.openstreetmap.org/way/479940214); fachada numa extremidade do eixo maior (igreja)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000503.jpg",
+     "descricao": "Convento Santa Clara — igreja branca com rosácea e três arcos"
+    }
+   ],
+   "evidencias": [
+    "OSM r15514062 'Convento Santa Clara' (building=monastery) e w1148080882 'Igreja Santa Clara' (building=church).",
+    "Registro POI 'Convento Santa Clara', Praça Anchieta."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "orientação da fachada (assumida para o largo a sudoeste)",
+    "alas do convento atrás da igreja"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/convento-santa-clara.glb"
+   }
+  },
+  {
+   "id": "parque-vale-do-itaim",
+   "nome": "Parque Municipal Vale do Itaim",
+   "nome_na_lista": "Parque do Itaim",
+   "categoria": "parque",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 325368108,
+    "versao": 8,
+    "url": "https://www.openstreetmap.org/way/325368108",
+    "nome": "Parque Vale do Itaim",
+    "camada_overture": "land_use",
+    "subtipo": "park",
+    "classe": "park",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.531016,
+       -23.0400588
+      ],
+      [
+       -45.5308922,
+       -23.040114
+      ],
+      [
+       -45.5299827,
+       -23.0410966
+      ],
+      [
+       -45.5296698,
+       -23.0407363
+      ],
+      [
+       -45.5296417,
+       -23.0405319
+      ],
+      [
+       -45.5295343,
+       -23.0403985
+      ],
+      [
+       -45.5293708,
+       -23.040369
+      ],
+      [
+       -45.5291642,
+       -23.0404034
+      ],
+      [
+       -45.5290494,
+       -23.0402388
+      ],
+      [
+       -45.5289205,
+       -23.0400429
+      ],
+      [
+       -45.5287395,
+       -23.0399222
+      ],
+      [
+       -45.5284835,
+       -23.0398154
+      ],
+      [
+       -45.5284143,
+       -23.0397014
+      ],
+      [
+       -45.5283761,
+       -23.039606
+      ],
+      [
+       -45.5280024,
+       -23.0393651
+      ],
+      [
+       -45.527767,
+       -23.0391232
+      ],
+      [
+       -45.5271709,
+       -23.0387483
+      ],
+      [
+       -45.5257365,
+       -23.0375232
+      ],
+      [
+       -45.524379,
+       -23.0363882
+      ],
+      [
+       -45.5241963,
+       -23.0362197
+      ],
+      [
+       -45.5236595,
+       -23.0354673
+      ],
+      [
+       -45.523467,
+       -23.0351641
+      ],
+      [
+       -45.5233844,
+       -23.0349792
+      ],
+      [
+       -45.5233182,
+       -23.0348832
+      ],
+      [
+       -45.5232364,
+       -23.0347941
+      ],
+      [
+       -45.5230443,
+       -23.034636
+      ],
+      [
+       -45.52206,
+       -23.0340322
+      ],
+      [
+       -45.5219483,
+       -23.0339387
+      ],
+      [
+       -45.5216214,
+       -23.033791
+      ],
+      [
+       -45.5215136,
+       -23.0337062
+      ],
+      [
+       -45.5213466,
+       -23.0336611
+      ],
+      [
+       -45.52119,
+       -23.0336669
+      ],
+      [
+       -45.5210749,
+       -23.0336333
+      ],
+      [
+       -45.520819,
+       -23.0334948
+      ],
+      [
+       -45.5194093,
+       -23.0334123
+      ],
+      [
+       -45.5186314,
+       -23.0333658
+      ],
+      [
+       -45.5172171,
+       -23.033047
+      ],
+      [
+       -45.516796,
+       -23.0328177
+      ],
+      [
+       -45.5162279,
+       -23.0326999
+      ],
+      [
+       -45.5155944,
+       -23.0324366
+      ],
+      [
+       -45.5153422,
+       -23.0325047
+      ],
+      [
+       -45.5149278,
+       -23.0325068
+      ],
+      [
+       -45.5119927,
+       -23.0303526
+      ],
+      [
+       -45.5106119,
+       -23.0294443
+      ],
+      [
+       -45.5115878,
+       -23.0289746
+      ],
+      [
+       -45.5118044,
+       -23.0288703
+      ],
+      [
+       -45.5125253,
+       -23.0286022
+      ],
+      [
+       -45.514269,
+       -23.0280451
+      ],
+      [
+       -45.514796,
+       -23.0278452
+      ],
+      [
+       -45.5153489,
+       -23.0274767
+      ],
+      [
+       -45.516459,
+       -23.0262407
+      ],
+      [
+       -45.5169122,
+       -23.0257979
+      ],
+      [
+       -45.5174257,
+       -23.0255351
+      ],
+      [
+       -45.5194256,
+       -23.025062
+      ],
+      [
+       -45.5200048,
+       -23.0247978
+      ],
+      [
+       -45.5202225,
+       -23.0245982
+      ],
+      [
+       -45.5204233,
+       -23.0242239
+      ],
+      [
+       -45.5208327,
+       -23.0232765
+      ],
+      [
+       -45.5211613,
+       -23.0228828
+      ],
+      [
+       -45.5217808,
+       -23.0225014
+      ],
+      [
+       -45.5222576,
+       -23.0222508
+      ],
+      [
+       -45.5254796,
+       -23.0256216
+      ],
+      [
+       -45.5296679,
+       -23.0299742
+      ],
+      [
+       -45.5293318,
+       -23.0301804
+      ],
+      [
+       -45.5294742,
+       -23.0304763
+      ],
+      [
+       -45.5298273,
+       -23.0307061
+      ],
+      [
+       -45.5304026,
+       -23.0310589
+      ],
+      [
+       -45.5311395,
+       -23.0314455
+      ],
+      [
+       -45.5313996,
+       -23.0316815
+      ],
+      [
+       -45.5315668,
+       -23.0317603
+      ],
+      [
+       -45.5317507,
+       -23.0319371
+      ],
+      [
+       -45.531808,
+       -23.0320161
+      ],
+      [
+       -45.5317453,
+       -23.0320976
+      ],
+      [
+       -45.5321629,
+       -23.0324253
+      ],
+      [
+       -45.5322981,
+       -23.0326656
+      ],
+      [
+       -45.5324484,
+       -23.0329392
+      ],
+      [
+       -45.5324593,
+       -23.0332696
+      ],
+      [
+       -45.532641,
+       -23.0335905
+      ],
+      [
+       -45.5329486,
+       -23.0338915
+      ],
+      [
+       -45.5330361,
+       -23.0339757
+      ],
+      [
+       -45.5330687,
+       -23.034154
+      ],
+      [
+       -45.5330463,
+       -23.0342985
+      ],
+      [
+       -45.5329705,
+       -23.0344246
+      ],
+      [
+       -45.5328629,
+       -23.0345327
+      ],
+      [
+       -45.5327252,
+       -23.0345974
+      ],
+      [
+       -45.5325274,
+       -23.0346679
+      ],
+      [
+       -45.53238,
+       -23.0347693
+      ],
+      [
+       -45.5322704,
+       -23.0348441
+      ],
+      [
+       -45.532308,
+       -23.0349926
+      ],
+      [
+       -45.5323491,
+       -23.0352182
+      ],
+      [
+       -45.532393,
+       -23.0354882
+      ],
+      [
+       -45.5325006,
+       -23.0357974
+      ],
+      [
+       -45.5323602,
+       -23.0361151
+      ],
+      [
+       -45.5321548,
+       -23.0364935
+      ],
+      [
+       -45.5322948,
+       -23.0364956
+      ],
+      [
+       -45.5323877,
+       -23.0365144
+      ],
+      [
+       -45.5324893,
+       -23.0365469
+      ],
+      [
+       -45.5328782,
+       -23.036749
+      ],
+      [
+       -45.5330655,
+       -23.0368411
+      ],
+      [
+       -45.5331366,
+       -23.0369323
+      ],
+      [
+       -45.5334306,
+       -23.0373042
+      ],
+      [
+       -45.5334857,
+       -23.0373376
+      ],
+      [
+       -45.5335489,
+       -23.0373517
+      ],
+      [
+       -45.5336437,
+       -23.037344
+      ],
+      [
+       -45.5338709,
+       -23.0372847
+      ],
+      [
+       -45.5340643,
+       -23.0371941
+      ],
+      [
+       -45.5341029,
+       -23.0372394
+      ],
+      [
+       -45.5339978,
+       -23.0373784
+      ],
+      [
+       -45.5337915,
+       -23.0377005
+      ],
+      [
+       -45.5328536,
+       -23.0393549
+      ],
+      [
+       -45.5327393,
+       -23.0394915
+      ],
+      [
+       -45.5326276,
+       -23.0395608
+      ],
+      [
+       -45.5324359,
+       -23.03964
+      ],
+      [
+       -45.5320722,
+       -23.0396956
+      ],
+      [
+       -45.5316802,
+       -23.0397542
+      ],
+      [
+       -45.5313079,
+       -23.0398961
+      ],
+      [
+       -45.5311857,
+       -23.0399642
+      ],
+      [
+       -45.531016,
+       -23.0400588
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 2062866.1,
+    "comprimento_m": 2348.1,
+    "largura_m": 1419.3,
+    "eixo_azimute": 42.2
+   },
+   "portal": {
+    "lon": -45.5338423,
+    "lat": -23.0372922,
+    "azimute_frente": 15.7,
+    "metodo": "cruzamento da via de acesso com o limite OSM do parque, junto ao endereço R. José de Lima, 450",
+    "via_de_acesso": null
+   },
+   "coordenadas": {
+    "lat": -23.0372922,
+    "lon": -45.5338423,
+    "altitude_terreno_m": 626.9,
+    "local_x_m": 2260.88,
+    "local_y_m": -1173.02
+   },
+   "coordenadas_centroide": {
+    "lat": -23.0314003,
+    "lon": -45.5237406
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua José de Lima",
+      "classe": "residential",
+      "distancia_m": 4.6
+     },
+     {
+      "via": "Estrada Municipal dos Remédios",
+      "classe": "secondary",
+      "distancia_m": 22.8
+     },
+     {
+      "via": "Avenida São Pedro",
+      "classe": "secondary",
+      "distancia_m": 58.3
+     }
+    ],
+    "bairro": "Itaim",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "e9befe0a-6cfa-4af4-86dc-0592740be3b5",
+     "name": "Parque Vale do Itaim",
+     "lon": -45.53380879,
+     "lat": -23.0372587,
+     "address": "R. José de Lima, 450",
+     "postcode": "12081-340",
+     "confidence": 0.982,
+     "category": "park",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 5.1
+    },
+    {
+     "id": "42828ce0-61fc-41b1-b5e2-c2b4532790ea",
+     "name": "Parque do Itaim",
+     "lon": -45.52400859,
+     "lat": -23.02531525,
+     "address": "Estr. Mun. Prof. Dr. José Luís Cembraneli, 2775",
+     "postcode": "12081-010",
+     "confidence": 0.976,
+     "category": "park",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 1666.0
+    }
+   ],
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000504.jpg",
+     "descricao": "Parque Municipal Vale do Itaim — portal amarelo e branco com arcos"
+    }
+   ],
+   "evidencias": [
+    "OSM w325368108 'Parque Vale do Itaim' (leisure=park, ~206 ha).",
+    "Registro POI 'Parque Vale do Itaim', R. José de Lima, 450 — a 4,5 m do limite do parque, onde uma via de acesso entra no parque (portal)."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "posição exata do portal (cruzamento da via de acesso com o limite do parque)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/parque-vale-do-itaim.glb"
+   }
+  },
+  {
+   "id": "alto-do-cristo",
+   "nome": "Cristo Redentor — Praça do Cristo Redentor (Alto São Pedro)",
+   "nome_na_lista": "Alto do Cristo",
+   "categoria": "monumento / mirante",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "node",
+    "id": 5077763433,
+    "versao": 1,
+    "url": "https://www.openstreetmap.org/node/5077763433",
+    "nome": null,
+    "camada_overture": "infrastructure",
+    "subtipo": "pedestrian",
+    "classe": "viewpoint",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 214343836,
+     "versao": 4,
+     "url": "https://www.openstreetmap.org/way/214343836",
+     "nome": "Praça do Cristo Redentor de Taubaté",
+     "camada_overture": "land_use",
+     "subtipo": "park",
+     "classe": "park",
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "ponto",
+   "coordenadas": {
+    "lat": -23.0359665,
+    "lon": -45.5464845,
+    "altitude_terreno_m": 667.1,
+    "local_x_m": 965.08,
+    "local_y_m": -1026.21
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Avenida Coronel Francisco Gomes Vieira",
+      "classe": "tertiary",
+      "distancia_m": 28.2
+     },
+     {
+      "via": "Rua José Benedito Santana",
+      "classe": "residential",
+      "distancia_m": 37.5
+     },
+     {
+      "via": "Rua Marechal Humberto de Alencar Castelo Branco",
+      "classe": "residential",
+      "distancia_m": 47.4
+     },
+     {
+      "via": "Rua Marechal Rondon",
+      "classe": "tertiary",
+      "distancia_m": 47.4
+     }
+    ],
+    "bairro": "Alto de São Pedro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [],
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000505.jpg",
+     "descricao": "Alto do Cristo — Cristo Redentor sobre base cilíndrica envidraçada"
+    }
+   ],
+   "evidencias": [
+    "OSM w214343836 'Praça do Cristo Redentor de Taubaté' (leisure=park) e nó de mirante n5077763433 dentro da praça.",
+    "Bairro Alto de São Pedro — o mesmo morro das torres de transmissão."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "altura da estátua e da base (sem cota nos dados)",
+    "posição da estátua = nó de mirante OSM"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/alto-do-cristo.glb"
+   }
+  },
+  {
+   "id": "estatua-monteiro-lobato",
+   "nome": "Estátua de Monteiro Lobato",
+   "nome_na_lista": "Estátua Monteiro Lobato",
+   "categoria": "monumento",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "node",
+    "id": 11780378334,
+    "versao": 1,
+    "url": "https://www.openstreetmap.org/node/11780378334",
+    "nome": "Monteiro Lobato",
+    "camada_overture": "infrastructure",
+    "subtipo": "pedestrian",
+    "classe": "artwork",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "ponto",
+   "coordenadas": {
+    "lat": -23.0376816,
+    "lon": -45.5596929,
+    "altitude_terreno_m": 606.1,
+    "local_x_m": -388.77,
+    "local_y_m": -1216.15
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Avenida dos Bandeirantes",
+      "classe": "primary",
+      "distancia_m": 17.9
+     },
+     {
+      "via": "Avenida Saudade",
+      "classe": "tertiary",
+      "distancia_m": 18.2
+     },
+     {
+      "via": "Avenida Juscelino Kubitschek de Oliveira",
+      "classe": "secondary",
+      "distancia_m": 24.6
+     },
+     {
+      "via": "Rodovia Presidente Dutra",
+      "classe": "motorway",
+      "distancia_m": 50.8
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [],
+   "fachada_principal": {
+    "azimute": 350.4,
+    "metodo": "voltada para Avenida dos Bandeirantes (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000506.jpg",
+     "descricao": "Estátua de Monteiro Lobato com a boneca Emília"
+    }
+   ],
+   "evidencias": [
+    "OSM n11780378334 tourism=artwork 'Monteiro Lobato', no entroncamento da Av. dos Bandeirantes, Av. Saudade e Av. Juscelino Kubitschek, junto à Via Dutra.",
+    "Há outro nó artwork sem nome a 175 m (n11780378335) — não modelado por falta de referência."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "altura total (estimada pela foto)",
+    "orientação (assumida para a Av. dos Bandeirantes)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/estatua-monteiro-lobato.glb"
+   }
+  },
+  {
+   "id": "havan",
+   "nome": "Havan Taubaté",
+   "nome_na_lista": "Havan",
+   "categoria": "comércio",
+   "status": "confirmada",
+   "confianca": "média",
+   "osm": {
+    "tipo": "way",
+    "id": 479940216,
+    "versao": 5,
+    "url": "https://www.openstreetmap.org/way/479940216",
+    "nome": "Havan",
+    "camada_overture": "buildings",
+    "subtipo": "commercial",
+    "classe": "commercial",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5513973,
+       -23.0218694
+      ],
+      [
+       -45.5516975,
+       -23.0216261
+      ],
+      [
+       -45.5518653,
+       -23.0217615
+      ],
+      [
+       -45.5518252,
+       -23.0218185
+      ],
+      [
+       -45.5519178,
+       -23.021918
+      ],
+      [
+       -45.5519731,
+       -23.021873
+      ],
+      [
+       -45.5520602,
+       -23.0219685
+      ],
+      [
+       -45.5517303,
+       -23.022242
+      ],
+      [
+       -45.5513973,
+       -23.0218694
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 2234.4,
+    "comprimento_m": 53.5,
+    "largura_m": 45.6,
+    "eixo_azimute": 41.2
+   },
+   "coordenadas": {
+    "lat": -23.0219311,
+    "lon": -45.5517188,
+    "altitude_terreno_m": 572.4,
+    "local_x_m": 428.59,
+    "local_y_m": 528.12
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Visconde do Rio Branco",
+      "classe": "tertiary",
+      "distancia_m": 39.4
+     },
+     {
+      "via": "Rua Gastão Camara Leal",
+      "classe": "secondary",
+      "distancia_m": 45.6
+     },
+     {
+      "via": "Rua Duque de Caxias",
+      "classe": "residential",
+      "distancia_m": 46.6
+     },
+     {
+      "via": "Rua Doutor Gastão Câmara Leal",
+      "classe": "secondary",
+      "distancia_m": 52.9
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "f8423035-2bee-414f-953a-f32cfe042261",
+     "name": "Havan",
+     "lon": -45.604692,
+     "lat": -23.053749,
+     "address": "Avenida Dom Pedro I, 7101",
+     "postcode": "12091-000",
+     "confidence": 0.952,
+     "category": "department_store",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 6472.6
+    },
+    {
+     "id": "641828e0-4afc-4169-b4a7-9e3084207c91",
+     "name": "Havan",
+     "lon": -45.56504,
+     "lat": -23.02422,
+     "address": "Praça Monsenhor Silva Barros, 16 - Centro",
+     "postcode": "12020-070",
+     "confidence": 0.79,
+     "category": "superstore",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 1388.8
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 318.9,
+    "largura_m": 22.8,
+    "aresta": [
+     [
+      -45.5516975,
+      -23.0216261
+     ],
+     [
+      -45.5518653,
+      -23.0217615
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Rua Visconde do Rio Branco (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000507.jpg",
+     "descricao": "Havan — fachada neoclássica branca com frontão e colunas"
+    }
+   ],
+   "evidencias": [
+    "OSM w479940216 'Havan' (building=commercial, 2.234 m²) no Centro.",
+    "Registro POI 'Havan', Praça Monsenhor Silva Barros, 16 — essa praça fica a 165 m do edifício OSM (o ponto do POI está geocodificado errado, mas o endereço coincide).",
+    "Há um segundo registro POI 'Havan' na Av. Dom Pedro I, 7101 (junto ao Via Vale), sem edifício no OSM."
+   ],
+   "pendencias": [
+    "Confirmar se a foto é da loja do Centro (OSM) ou de outra unidade."
+   ],
+   "partes_estimadas": [
+    "fachadas laterais e fundos",
+    "lado da fachada principal (assumido: Rua Visconde do Rio Branco)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/havan.glb"
+   }
+  },
+  {
+   "id": "taubate-shopping",
+   "nome": "Taubaté Shopping Center",
+   "nome_na_lista": "Taubaté Shopping",
+   "categoria": "comércio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 505412781,
+    "versao": 2,
+    "url": "https://www.openstreetmap.org/way/505412781",
+    "nome": null,
+    "camada_overture": "buildings",
+    "subtipo": "commercial",
+    "classe": "retail",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 124616653,
+     "versao": 7,
+     "url": "https://www.openstreetmap.org/way/124616653",
+     "nome": "Taubaté Shopping",
+     "camada_overture": "land_use",
+     "subtipo": "developed",
+     "classe": "retail",
+     "altura": null,
+     "pavimentos": null
+    },
+    {
+     "tipo": "way",
+     "id": 879059097,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/way/879059097",
+     "nome": null,
+     "camada_overture": "buildings",
+     "subtipo": null,
+     "classe": null,
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5809129,
+       -23.0244688
+      ],
+      [
+       -45.5808844,
+       -23.024419
+      ],
+      [
+       -45.5809234,
+       -23.0243561
+      ],
+      [
+       -45.5808226,
+       -23.024295
+      ],
+      [
+       -45.5808512,
+       -23.0242098
+      ],
+      [
+       -45.5806018,
+       -23.0240328
+      ],
+      [
+       -45.581347,
+       -23.0231095
+      ],
+      [
+       -45.5817988,
+       -23.0233813
+      ],
+      [
+       -45.5818931,
+       -23.0232848
+      ],
+      [
+       -45.5826536,
+       -23.0237369
+      ],
+      [
+       -45.5824714,
+       -23.0239813
+      ],
+      [
+       -45.5825701,
+       -23.0240392
+      ],
+      [
+       -45.5826238,
+       -23.0239626
+      ],
+      [
+       -45.582724,
+       -23.0239452
+      ],
+      [
+       -45.5827451,
+       -23.0240893
+      ],
+      [
+       -45.5830461,
+       -23.0240523
+      ],
+      [
+       -45.5831084,
+       -23.0245427
+      ],
+      [
+       -45.5827808,
+       -23.0246203
+      ],
+      [
+       -45.5827797,
+       -23.0247145
+      ],
+      [
+       -45.5824304,
+       -23.0247844
+      ],
+      [
+       -45.582439,
+       -23.0248305
+      ],
+      [
+       -45.582037,
+       -23.0248906
+      ],
+      [
+       -45.5820432,
+       -23.0249351
+      ],
+      [
+       -45.5818258,
+       -23.0249626
+      ],
+      [
+       -45.5816228,
+       -23.0249234
+      ],
+      [
+       -45.5814884,
+       -23.024863
+      ],
+      [
+       -45.5815051,
+       -23.0248292
+      ],
+      [
+       -45.5810856,
+       -23.0245397
+      ],
+      [
+       -45.5811179,
+       -23.0244916
+      ],
+      [
+       -45.5810135,
+       -23.0244256
+      ],
+      [
+       -45.5809616,
+       -23.0244809
+      ],
+      [
+       -45.5809129,
+       -23.0244688
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 31119.9,
+    "comprimento_m": 240.1,
+    "largura_m": 171.3,
+    "eixo_azimute": 53.5
+   },
+   "coordenadas": {
+    "lat": -23.0241136,
+    "lon": -45.5818347,
+    "altitude_terreno_m": 565.9,
+    "local_x_m": -2658.4,
+    "local_y_m": 286.43
+   },
+   "endereco": {
+    "vias_osm_proximas": [],
+    "bairro": "Barranco",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "b06c48a7-8f45-46fc-a667-36eb1fa38f4a",
+     "name": "Taubaté Shopping Center",
+     "lon": -45.581926587924,
+     "lat": -23.02394359403,
+     "address": "Avenida Charles Schnneider, 1700",
+     "postcode": "12040-001",
+     "confidence": 0.996,
+     "category": "shopping_mall",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 21.0
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 172.0,
+    "largura_m": 59.1,
+    "aresta": [
+     [
+      -45.5820432,
+      -23.0249351
+     ],
+     [
+      -45.5814884,
+      -23.024863
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Avenida Charles Schneider (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000508.jpg",
+     "descricao": "Taubaté Shopping — fachada laranja/tijolo com pano de vidro verde"
+    }
+   ],
+   "evidencias": [
+    "OSM w124616653 landuse=retail 'Taubaté Shopping' contendo o edifício w505412781 (31.120 m²).",
+    "Registro POI 'Taubaté Shopping Center', Av. Charles Schnneider, 1700."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "volumetria interna, alturas e fachadas não fotografadas"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/taubate-shopping.glb"
+   }
+  },
+  {
+   "id": "prefeitura",
+   "nome": "Prefeitura Municipal de Taubaté (Palácio Bom Conselho)",
+   "nome_na_lista": "Prefeitura",
+   "categoria": "governo / patrimônio",
+   "status": "provisoria",
+   "confianca": "baixa",
+   "contorno_fonte": {
+    "dataset": "Google Open Buildings",
+    "overture_id": "4e5f548b-f9cb-4736-bf57-09aa3debdee4",
+    "licenca": "ODbL-1.0"
+   },
+   "osm": null,
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5657338,
+       -23.0309885
+      ],
+      [
+       -45.5656345,
+       -23.0309288
+      ],
+      [
+       -45.5657044,
+       -23.0308291
+      ],
+      [
+       -45.5656634,
+       -23.0308045
+      ],
+      [
+       -45.5655935,
+       -23.0309042
+      ],
+      [
+       -45.5655127,
+       -23.0308557
+      ],
+      [
+       -45.5656836,
+       -23.0306121
+      ],
+      [
+       -45.5657644,
+       -23.0306606
+      ],
+      [
+       -45.565712,
+       -23.0307353
+      ],
+      [
+       -45.565753,
+       -23.0307599
+      ],
+      [
+       -45.5658054,
+       -23.0306852
+      ],
+      [
+       -45.5659047,
+       -23.0307449
+      ],
+      [
+       -45.5657338,
+       -23.0309885
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 753.7,
+    "comprimento_m": 32.2,
+    "largura_m": 27.0,
+    "eixo_azimute": 147.0
+   },
+   "coordenadas": {
+    "lat": -23.0308004,
+    "lon": -45.5657107,
+    "altitude_terreno_m": 586.0,
+    "local_x_m": -1005.6,
+    "local_y_m": -454.09
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Avenida Tiradentes",
+      "classe": "secondary",
+      "distancia_m": 24.2
+     },
+     {
+      "via": "Rua Silva Jardim",
+      "classe": "residential",
+      "distancia_m": 66.2
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "db76069b-a2c7-40fa-b383-5f766167ebfe",
+     "name": "Prefeitura Municipal de Taubaté",
+     "lon": -45.56549009,
+     "lat": -23.03108664,
+     "address": "Av. Tiradentes, 520",
+     "postcode": "12030-180",
+     "confidence": 0.994,
+     "category": "government_office",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 38.9
+    },
+    {
+     "id": "0bba337e-ea36-40d7-b9f3-1b5b103fa847",
+     "name": "Prefeitura Municipal de Taubaté",
+     "lon": -45.5215062,
+     "lat": -23.05125984,
+     "address": "Alameda Nair Unger Siqueira, 628",
+     "postcode": "12086-090",
+     "confidence": 0.637,
+     "category": "government_office",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 5065.7
+    },
+    {
+     "id": "048d8649-860e-4567-b117-90abcc2f2333",
+     "name": "Prefeitura Municipal de Taubaté",
+     "lon": -45.62113376,
+     "lat": -23.03017059,
+     "address": "Rua João Botossi, 151",
+     "postcode": "12043-265",
+     "confidence": 0.502,
+     "category": "government_office",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 5681.4
+    },
+    {
+     "id": "da22eac5-87e3-4220-bc7c-f222246435b8",
+     "name": "Prefeitura Municipal de Taubaté",
+     "lon": -45.54727356,
+     "lat": -23.03017564,
+     "address": "Rua Belmiro das Chagas, 100",
+     "postcode": "12053-350",
+     "confidence": 0.66,
+     "category": "government_office",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 1891.1
+    },
+    {
+     "id": "6db78eed-581c-4443-8b25-8f4f4ef719cc",
+     "name": "Prefeitura Municipal de Taubaté",
+     "lon": -45.55277621,
+     "lat": -23.02825908,
+     "address": "Praça Doutor Paula de Toledo, 50",
+     "postcode": "12010-050",
+     "confidence": 0.543,
+     "category": "government_office",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 1355.3
+    },
+    {
+     "id": "df4cb669-e0fd-4977-9d81-00646b75739e",
+     "name": "Prefeitura Municipal de Taubaté",
+     "lon": -45.55447133,
+     "lat": -23.02648891,
+     "address": "Rua Doutor Pedro Costa, 164",
+     "postcode": "12010-160",
+     "confidence": 0.428,
+     "category": "government_office",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 1247.1
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 57.0,
+    "largura_m": 32.2,
+    "aresta": [
+     [
+      -45.5655127,
+      -23.0308557
+     ],
+     [
+      -45.5656836,
+      -23.0306121
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Avenida Tiradentes (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000509.jpg",
+     "descricao": "Prefeitura — edifício colonial azul e branco com varandas"
+    }
+   ],
+   "evidencias": [
+    "Registro POI 'Prefeitura Municipal de Taubaté', Av. Tiradentes, 520 (confiança 0,99).",
+    "Não há edifício com o nome no OSM (camadas disponíveis). Contorno provisório: edifício real (Google Open Buildings, 754 m²) com frente para a Av. Tiradentes, o mais próximo do registro."
+   ],
+   "pendencias": [
+    "Confirmar qual edifício do quarteirão é o da foto (há outro contorno de 3.505 m² a 54 m)."
+   ],
+   "partes_estimadas": [
+    "planta, fundos e pátio interno"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/prefeitura.glb"
+   }
+  },
+  {
+   "id": "terminal-rodoviario",
+   "nome": "Terminal Rodoviário de Taubaté (Rodoviária Nova)",
+   "nome_na_lista": "Terminal Rodoviário de Taubaté",
+   "categoria": "transporte",
+   "status": "confirmada",
+   "confianca": "média",
+   "osm": {
+    "tipo": "way",
+    "id": 479940212,
+    "versao": 5,
+    "url": "https://www.openstreetmap.org/way/479940212",
+    "nome": "Terminal Rodoviário Intermunicipal - Rodoviária Nova",
+    "camada_overture": "infrastructure",
+    "subtipo": "transit",
+    "classe": "bus_station",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 480748833,
+     "versao": 6,
+     "url": "https://www.openstreetmap.org/way/480748833",
+     "nome": "Terminal Rodoviário Urbano de Passageiros de Taubaté João Francisco dos Santos",
+     "camada_overture": "buildings",
+     "subtipo": "transportation",
+     "classe": null,
+     "altura": null,
+     "pavimentos": 2
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5361877,
+       -23.0193952
+      ],
+      [
+       -45.5365343,
+       -23.0206669
+      ],
+      [
+       -45.5358669,
+       -23.020827
+      ],
+      [
+       -45.5355212,
+       -23.0195353
+      ],
+      [
+       -45.5361877,
+       -23.0193952
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 10293.7,
+    "comprimento_m": 147.4,
+    "largura_m": 70.7,
+    "eixo_azimute": 13.9
+   },
+   "coordenadas": {
+    "lat": -23.0201072,
+    "lon": -45.536027,
+    "altitude_terreno_m": 581.7,
+    "local_x_m": 2037.08,
+    "local_y_m": 730.11
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Benedito ds Silveira Morais",
+      "classe": "primary",
+      "distancia_m": 44.1
+     },
+     {
+      "via": "Rua Lydia Rudner Schimit",
+      "classe": "unclassified",
+      "distancia_m": 52.1
+     }
+    ],
+    "bairro": "Cavarucanguera",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "b6881a02-54a8-43b6-bcdb-b0e2571443d8",
+     "name": "Rodoviária Nova",
+     "lon": -45.536203046575,
+     "lat": -23.020044793643,
+     "address": null,
+     "postcode": null,
+     "confidence": 0.899,
+     "category": "travel_and_transportation",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 19.3
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 284.2,
+    "largura_m": 145.2,
+    "aresta": [
+     [
+      -45.5361877,
+      -23.0193952
+     ],
+     [
+      -45.5365343,
+      -23.0206669
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Rua Benedito ds Silveira Morais (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000510.jpg",
+     "descricao": "Terminal Rodoviário de Taubaté — cobertura em treliça espacial e testeira azul"
+    }
+   ],
+   "evidencias": [
+    "OSM w479940212 'Terminal Rodoviário Intermunicipal - Rodoviária Nova' (amenity=bus_station, 147×71 m).",
+    "Alternativa: OSM w480748833 'Terminal Rodoviário Urbano de Passageiros de Taubaté João Francisco dos Santos' (Rodoviária Velha).",
+    "A testeira da foto diz 'TERMINAL RODOVIÁRIO DE TAUBATÉ' (sem 'Urbano'), por isso a escolha da Rodoviária Nova."
+   ],
+   "pendencias": [
+    "Confirmar se a foto é da Rodoviária Nova ou da Rodoviária Velha (urbana)."
+   ],
+   "partes_estimadas": [
+    "posição da cobertura dentro da área do terminal",
+    "fachada principal (assumida para a via principal)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/terminal-rodoviario.glb"
+   }
+  },
+  {
+   "id": "museu-monteiro-lobato",
+   "nome": "Museu Histórico, Folclórico e Pedagógico Monteiro Lobato (Sítio do Picapau Amarelo)",
+   "nome_na_lista": "Museu Monteiro Lobato",
+   "categoria": "cultura / patrimônio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 480748834,
+    "versao": 3,
+    "url": "https://www.openstreetmap.org/way/480748834",
+    "nome": "Museu Monteiro Lobato",
+    "camada_overture": "buildings",
+    "subtipo": "entertainment",
+    "classe": null,
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 665724964,
+     "versao": 2,
+     "url": "https://www.openstreetmap.org/way/665724964",
+     "nome": "Museu Histórico Folclórico e Pedagógico Monteiro Lobato",
+     "camada_overture": "land_use",
+     "subtipo": "park",
+     "classe": "park",
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5651753,
+       -23.0219545
+      ],
+      [
+       -45.5648538,
+       -23.0221819
+      ],
+      [
+       -45.5645532,
+       -23.0218486
+      ],
+      [
+       -45.5648515,
+       -23.0216211
+      ],
+      [
+       -45.5651753,
+       -23.0219545
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 1978.8,
+    "comprimento_m": 49.9,
+    "largura_m": 41.4,
+    "eixo_azimute": 39.9
+   },
+   "coordenadas": {
+    "lat": -23.0219022,
+    "lon": -45.5648604,
+    "altitude_terreno_m": 584.1,
+    "local_x_m": -918.48,
+    "local_y_m": 531.33
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Principe Escamado",
+      "classe": "residential",
+      "distancia_m": 43.8
+     },
+     {
+      "via": "Rua Visconde de Sabugosa",
+      "classe": "tertiary",
+      "distancia_m": 51.3
+     },
+     {
+      "via": "Avenida Campinas",
+      "classe": "residential",
+      "distancia_m": 62.5
+     },
+     {
+      "via": "Rua Marquês de Rabico",
+      "classe": "residential",
+      "distancia_m": 66.7
+     }
+    ],
+    "bairro": "Monção",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "71372a42-6a93-4fa5-830f-cb1965c7d933",
+     "name": "Sítio do Pica-Pau Amarelo",
+     "lon": -45.564869,
+     "lat": -23.022161,
+     "address": "Avenida Monteiro Lobato, S/N",
+     "postcode": "12050-730",
+     "confidence": 0.939,
+     "category": "arts_and_entertainment",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 28.7
+    },
+    {
+     "id": "eb897ef9-39dd-4f53-a4b2-bd4f941069ae",
+     "name": "Museu Monteiro Lobato",
+     "lon": -45.56461397,
+     "lat": -23.0219182,
+     "address": "Av. Monteiro Lobato, s/n",
+     "postcode": "12050-730",
+     "confidence": 0.922,
+     "category": "museum",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 25.3
+    },
+    {
+     "id": "2ac77f1f-c24e-4566-a80e-156288eb264f",
+     "name": "Sítio do Pica-Pau Amarelo",
+     "lon": -45.56948169999999,
+     "lat": -23.022376700000002,
+     "address": "Avenida Monteiro Lobato, S/N",
+     "postcode": "12050-730",
+     "confidence": 0.797,
+     "category": "arts_and_entertainment",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 476.6
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 129.9,
+    "largura_m": 48.1,
+    "aresta": [
+     [
+      -45.5648538,
+      -23.0221819
+     ],
+     [
+      -45.5645532,
+      -23.0218486
+     ]
+    ],
+    "metodo": "aresta voltada para Museu Histórico Folclórico e Pedagógico Monteiro Lobato (https://www.openstreetmap.org/way/665724964)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000511.jpg",
+     "descricao": "Museu Monteiro Lobato (Sítio do Picapau Amarelo) — casarão branco térreo e cruzeiro"
+    }
+   ],
+   "evidencias": [
+    "OSM w480748834 'Museu Monteiro Lobato' dentro da área w665724964 'Museu Histórico Folclórico e Pedagógico Monteiro Lobato'.",
+    "Registro POI 'Museu Monteiro Lobato', Av. Monteiro Lobato, s/n."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "alas em torno do pátio (o contorno OSM é um retângulo de 50×41 m)",
+    "orientação da fachada (assumida para o jardim do museu, onde fica o cruzeiro)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/museu-monteiro-lobato.glb"
+   }
+  },
+  {
+   "id": "relogio-cti",
+   "nome": "Torre do Relógio da CTI (Edifício Félix Guisard)",
+   "nome_na_lista": "Relógio da CTI",
+   "categoria": "patrimônio / marco urbano",
+   "status": "confirmada_por_correspondencia",
+   "confianca": "média",
+   "osm": {
+    "tipo": "way",
+    "id": 245064623,
+    "versao": 4,
+    "url": "https://www.openstreetmap.org/way/245064623",
+    "nome": "Edifício Félix Guisard",
+    "camada_overture": "buildings",
+    "subtipo": "civic",
+    "classe": "public",
+    "altura": null,
+    "pavimentos": 10
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "way",
+     "id": 894387461,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/way/894387461",
+     "nome": null,
+     "camada_overture": "buildings",
+     "subtipo": null,
+     "classe": null,
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5656864,
+       -23.0259382
+      ],
+      [
+       -45.5657415,
+       -23.0259558
+      ],
+      [
+       -45.565721,
+       -23.0260627
+      ],
+      [
+       -45.5656638,
+       -23.0260533
+      ],
+      [
+       -45.5656864,
+       -23.0259382
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 74.1,
+    "comprimento_m": 13.0,
+    "largura_m": 6.0,
+    "eixo_azimute": 169.7
+   },
+   "coordenadas": {
+    "lat": -23.0260025,
+    "lon": -45.5657028,
+    "altitude_terreno_m": 580.1,
+    "local_x_m": -1004.81,
+    "local_y_m": 77.24
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua dos Operários",
+      "classe": "residential",
+      "distancia_m": 12.5
+     },
+     {
+      "via": "Praça Félix Guisard",
+      "classe": "primary",
+      "distancia_m": 14.0
+     },
+     {
+      "via": "Avenida Nove de Julho",
+      "classe": "primary",
+      "distancia_m": 15.5
+     },
+     {
+      "via": "Rua Armando Sales de Oliveira",
+      "classe": "residential",
+      "distancia_m": 39.1
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "ac9751d3-389f-443d-a318-b4e46939927b",
+     "name": "CTI Torre do Relógio",
+     "lon": -45.5656792,
+     "lat": -23.02632459,
+     "address": "Praça Felix Guisard",
+     "postcode": "12020-350",
+     "confidence": 0.774,
+     "category": "historic_site",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 35.8
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 259.9,
+    "largura_m": 12.0,
+    "aresta": [
+     [
+      -45.5657415,
+      -23.0259558
+     ],
+     [
+      -45.565721,
+      -23.0260627
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Praça Félix Guisard (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000512.jpg",
+     "descricao": "Relógio da CTI — torre amarela com relógios no topo"
+    }
+   ],
+   "evidencias": [
+    "OSM w245064623 'Edifício Félix Guisard' (building=civic, 10 pavimentos, planta estreita 13×6 m) — torre compatível com a foto.",
+    "Registro POI 'CTI Torre do Relógio', Praça Félix Guisard, a 29 m do edifício."
+   ],
+   "pendencias": [
+    "O nome no OSM é 'Edifício Félix Guisard'; confirmar que é a torre do relógio."
+   ],
+   "partes_estimadas": [
+    "mostradores do relógio nas 4 faces (a foto mostra 2)",
+    "altura (10 pavimentos ≈ 36 m + coroamento)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/relogio-cti.glb"
+   }
+  },
+  {
+   "id": "via-vale-garden-shopping",
+   "nome": "Via Vale Garden Shopping",
+   "nome_na_lista": "Via Vale Shopping",
+   "categoria": "comércio",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 543551975,
+    "versao": 4,
+    "url": "https://www.openstreetmap.org/way/543551975",
+    "nome": "Via Vale Garden Shopping",
+    "camada_overture": "buildings",
+    "subtipo": "commercial",
+    "classe": null,
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.6044441,
+       -23.0529255
+      ],
+      [
+       -45.605347,
+       -23.053364
+      ],
+      [
+       -45.6054727,
+       -23.0534242
+      ],
+      [
+       -45.6053829,
+       -23.0535905
+      ],
+      [
+       -45.6053065,
+       -23.0539916
+      ],
+      [
+       -45.6052481,
+       -23.0541495
+      ],
+      [
+       -45.6052796,
+       -23.0541662
+      ],
+      [
+       -45.6051314,
+       -23.054428
+      ],
+      [
+       -45.6050954,
+       -23.0544135
+      ],
+      [
+       -45.6050011,
+       -23.0545195
+      ],
+      [
+       -45.6049418,
+       -23.054592
+      ],
+      [
+       -45.6048851,
+       -23.0546703
+      ],
+      [
+       -45.604858,
+       -23.054756
+      ],
+      [
+       -45.6048852,
+       -23.0547788
+      ],
+      [
+       -45.6048214,
+       -23.0549995
+      ],
+      [
+       -45.6046418,
+       -23.0553175
+      ],
+      [
+       -45.6046245,
+       -23.0553525
+      ],
+      [
+       -45.6045929,
+       -23.0553856
+      ],
+      [
+       -45.6045789,
+       -23.0554131
+      ],
+      [
+       -45.604534,
+       -23.0554921
+      ],
+      [
+       -45.6033976,
+       -23.0549351
+      ],
+      [
+       -45.6035009,
+       -23.0547564
+      ],
+      [
+       -45.6035952,
+       -23.0548021
+      ],
+      [
+       -45.6036985,
+       -23.0546171
+      ],
+      [
+       -45.6035593,
+       -23.0545486
+      ],
+      [
+       -45.6038018,
+       -23.0541267
+      ],
+      [
+       -45.6037659,
+       -23.054108
+      ],
+      [
+       -45.6044441,
+       -23.0529255
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 32346.8,
+    "comprimento_m": 248.3,
+    "largura_m": 141.4,
+    "eixo_azimute": 152.7
+   },
+   "coordenadas": {
+    "lat": -23.0542085,
+    "lon": -45.6044729,
+    "altitude_terreno_m": 598.8,
+    "local_x_m": -4978.33,
+    "local_y_m": -3046.42
+   },
+   "endereco": {
+    "vias_osm_proximas": [],
+    "bairro": "Quiririm",
+    "subdistrito": null,
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "19f76dd2-7530-4731-8a9e-9511b13fa270",
+     "name": "Via Vale Garden Shopping",
+     "lon": -45.60497442,
+     "lat": -23.0531887,
+     "address": "Av. Dom Pedro I, 7181",
+     "postcode": "12091-000",
+     "confidence": 0.997,
+     "category": "shopping_mall",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 124.1
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 332.3,
+    "largura_m": 119.0,
+    "aresta": [
+     [
+      -45.6044441,
+      -23.0529255
+     ],
+     [
+      -45.6054727,
+      -23.0534242
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Avenida Dom Pedro I (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000513.jpg",
+     "descricao": "Via Vale Garden Shopping — letreiro vermelho '♥TAUBATÉ'"
+    }
+   ],
+   "evidencias": [
+    "OSM w543551975 'Via Vale Garden Shopping' (32.347 m²).",
+    "Registro POI 'Via Vale Garden Shopping', Av. Dom Pedro I, 7181."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "posição do letreiro '♥TAUBATÉ' na entrada",
+    "fachadas não fotografadas"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/via-vale-garden-shopping.glb"
+   }
+  },
+  {
+   "id": "tv-vanguarda",
+   "nome": "TV Vanguarda — estação transmissora (Alto São Pedro)",
+   "nome_na_lista": "TV Vanguarda",
+   "categoria": "telecomunicações",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 471255082,
+    "versao": 11,
+    "url": "https://www.openstreetmap.org/way/471255082",
+    "nome": "TV Vanguarda",
+    "camada_overture": "buildings",
+    "subtipo": null,
+    "classe": null,
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [
+    {
+     "tipo": "node",
+     "id": 8907256655,
+     "versao": 3,
+     "url": "https://www.openstreetmap.org/node/8907256655",
+     "nome": null,
+     "camada_overture": "infrastructure",
+     "subtipo": "communication",
+     "classe": "communication_tower",
+     "altura": null,
+     "pavimentos": null
+    }
+   ],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5458912,
+       -23.0358813
+      ],
+      [
+       -45.5461021,
+       -23.035964
+      ],
+      [
+       -45.5460234,
+       -23.0361426
+      ],
+      [
+       -45.5459818,
+       -23.0361663
+      ],
+      [
+       -45.5459447,
+       -23.036153
+      ],
+      [
+       -45.5459508,
+       -23.0361403
+      ],
+      [
+       -45.5459327,
+       -23.0361334
+      ],
+      [
+       -45.5459418,
+       -23.0361071
+      ],
+      [
+       -45.5458105,
+       -23.0360608
+      ],
+      [
+       -45.5458912,
+       -23.0358813
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 530.1,
+    "comprimento_m": 25.7,
+    "largura_m": 23.6,
+    "eixo_azimute": 157.4
+   },
+   "coordenadas": {
+    "lat": -23.0360185,
+    "lon": -45.5459578,
+    "altitude_terreno_m": 670.4,
+    "local_x_m": 1019.06,
+    "local_y_m": -1031.98
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Rua Maria Francisca Marcondes",
+      "classe": "tertiary",
+      "distancia_m": 19.6
+     },
+     {
+      "via": "Rua Marechal Rondon",
+      "classe": "tertiary",
+      "distancia_m": 23.1
+     },
+     {
+      "via": "Rua José Benedito Santana",
+      "classe": "tertiary",
+      "distancia_m": 49.1
+     },
+     {
+      "via": "Rua Marechal Humberto de Alencar Castelo Branco",
+      "classe": "residential",
+      "distancia_m": 54.9
+     }
+    ],
+    "bairro": "Alto de São Pedro",
+    "subdistrito": "2º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [],
+   "fachada_principal": {
+    "azimute": 67.4,
+    "largura_m": 21.5,
+    "aresta": [
+     [
+      -45.5458105,
+      -23.0360608
+     ],
+     [
+      -45.5458912,
+      -23.0358813
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Rua Maria Francisca Marcondes (via OSM)"
+   },
+   "referencia_fotografica": [
+    {
+     "arquivo": "1000000330.png",
+     "descricao": "TV Vanguarda — torre de transmissão laranja/branca e muro com letreiro 'VANGUARDA'"
+    }
+   ],
+   "evidencias": [
+    "OSM w471255082 'TV Vanguarda' no Alto de São Pedro, com a torre de comunicação OSM n8907256655 junto ao lote.",
+    "A foto (Street View) mostra a torre com a base 'VANGUARDA' atrás de muro — compatível."
+   ],
+   "pendencias": [],
+   "partes_estimadas": [
+    "altura da torre (sem tag height no OSM)"
+   ],
+   "fidelidade_planejada": "alta",
+   "modelo": {
+    "arquivo": "models/tv-vanguarda.glb"
+   }
+  },
+  {
+   "id": "museu-mazzaropi",
+   "nome": "Museu Mazzaropi",
+   "nome_na_lista": "Museu Mazzaropi",
+   "categoria": "cultura",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 363289192,
+    "versao": 3,
+    "url": "https://www.openstreetmap.org/way/363289192",
+    "nome": "Museu Mazzaropi",
+    "camada_overture": "buildings",
+    "subtipo": "entertainment",
+    "classe": null,
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5288619,
+       -23.0455214
+      ],
+      [
+       -45.5289177,
+       -23.0449634
+      ],
+      [
+       -45.5290736,
+       -23.0449766
+      ],
+      [
+       -45.5290179,
+       -23.0455346
+      ],
+      [
+       -45.5288619,
+       -23.0455214
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 996.1,
+    "comprimento_m": 62.1,
+    "largura_m": 16.1,
+    "eixo_azimute": 174.7
+   },
+   "coordenadas": {
+    "lat": -23.045249,
+    "lon": -45.5289678,
+    "altitude_terreno_m": 586.8,
+    "local_x_m": 2760.43,
+    "local_y_m": -2054.2
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Estrada Municipal Amácio Mazzaropi",
+      "classe": "tertiary",
+      "distancia_m": 36.9
+     }
+    ],
+    "bairro": "Itaim",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [
+    {
+     "id": "c0500f2c-0c65-463c-94cf-7d141794872b",
+     "name": "Museu Mazzaropi",
+     "lon": -45.52908355,
+     "lat": -23.04525021,
+     "address": "Estr. Amácio Mazaropi, 249",
+     "postcode": "12086-020",
+     "confidence": 0.996,
+     "category": "museum",
+     "datasets": [
+      "meta"
+     ],
+     "distancia_ao_marco_m": 11.9
+    }
+   ],
+   "fachada_principal": {
+    "azimute": 264.7,
+    "largura_m": 62.1,
+    "aresta": [
+     [
+      -45.5290736,
+      -23.0449766
+     ],
+     [
+      -45.5290179,
+      -23.0455346
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Estrada Municipal Amácio Mazzaropi (via OSM)"
+   },
+   "referencia_fotografica": [],
+   "evidencias": [
+    "OSM w363289192 'Museu Mazzaropi' (62×16 m).",
+    "Registro POI 'Museu Mazzaropi', Estr. Amácio Mazzaropi, 249."
+   ],
+   "pendencias": [
+    "Sem foto: enviar fotos da fachada para modelagem fiel."
+   ],
+   "partes_estimadas": [
+    "toda a arquitetura (sem referência fotográfica)"
+   ],
+   "fidelidade_planejada": "baixa",
+   "modelo": {
+    "arquivo": "models/museu-mazzaropi.glb"
+   }
+  },
+  {
+   "id": "camara-municipal",
+   "nome": "Câmara Municipal de Taubaté",
+   "nome_na_lista": "Câmara Municipal de Taubaté",
+   "categoria": "governo",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 1354037012,
+    "versao": 1,
+    "url": "https://www.openstreetmap.org/way/1354037012",
+    "nome": "Câmara Municipal de Taubaté",
+    "camada_overture": "buildings",
+    "subtipo": "civic",
+    "classe": "public",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5688052,
+       -23.03187
+      ],
+      [
+       -45.5686619,
+       -23.0320094
+      ],
+      [
+       -45.56846,
+       -23.031834
+      ],
+      [
+       -45.5684372,
+       -23.0317876
+      ],
+      [
+       -45.5684291,
+       -23.0317351
+      ],
+      [
+       -45.56846,
+       -23.0316857
+      ],
+      [
+       -45.5685138,
+       -23.0316512
+      ],
+      [
+       -45.568574,
+       -23.0316437
+      ],
+      [
+       -45.5686261,
+       -23.0316602
+      ],
+      [
+       -45.5687678,
+       -23.0314894
+      ],
+      [
+       -45.5688362,
+       -23.0315313
+      ],
+      [
+       -45.5688525,
+       -23.0315163
+      ],
+      [
+       -45.568986,
+       -23.0316003
+      ],
+      [
+       -45.5688166,
+       -23.0317801
+      ],
+      [
+       -45.5688378,
+       -23.0317921
+      ],
+      [
+       -45.5687938,
+       -23.0318505
+      ],
+      [
+       -45.5688052,
+       -23.03187
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 1608.5,
+    "comprimento_m": 55.8,
+    "largura_m": 39.8,
+    "eixo_azimute": 136.8
+   },
+   "coordenadas": {
+    "lat": -23.0317397,
+    "lon": -45.5686923,
+    "altitude_terreno_m": 576.3,
+    "local_x_m": -1311.22,
+    "local_y_m": -558.12
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Avenida Professor Walter Thaumaturgo",
+      "classe": "secondary",
+      "distancia_m": 22.4
+     },
+     {
+      "via": "Rua Expedicionário José Antônio Moreira",
+      "classe": "residential",
+      "distancia_m": 27.0
+     },
+     {
+      "via": "Rua Pasqua Scauzoto Pastorelli",
+      "classe": "residential",
+      "distancia_m": 32.0
+     },
+     {
+      "via": "Rua Doutor Benedito Cursino dos Santos",
+      "classe": "residential",
+      "distancia_m": 53.4
+     }
+    ],
+    "bairro": "Independência",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [],
+   "fachada_principal": {
+    "azimute": 52.5,
+    "largura_m": 23.8,
+    "aresta": [
+     [
+      -45.5686261,
+      -23.0316602
+     ],
+     [
+      -45.5687678,
+      -23.0314894
+     ]
+    ],
+    "metodo": "aresta do contorno voltada para Avenida Professor Walter Thaumaturgo (via OSM)"
+   },
+   "referencia_fotografica": [],
+   "evidencias": [
+    "OSM w1354037012 'Câmara Municipal de Taubaté' (building=civic, 1.609 m²), ao lado da Avenida do Povo."
+   ],
+   "pendencias": [
+    "Sem foto: enviar fotos da fachada para modelagem fiel."
+   ],
+   "partes_estimadas": [
+    "toda a arquitetura (sem referência fotográfica)"
+   ],
+   "fidelidade_planejada": "baixa",
+   "modelo": {
+    "arquivo": "models/camara-municipal.glb"
+   }
+  },
+  {
+   "id": "avenida-do-povo",
+   "nome": "Avenida do Povo",
+   "nome_na_lista": "Avenida do Povo",
+   "categoria": "espaço de eventos coberto",
+   "status": "confirmada",
+   "confianca": "alta",
+   "osm": {
+    "tipo": "way",
+    "id": 473910486,
+    "versao": 4,
+    "url": "https://www.openstreetmap.org/way/473910486",
+    "nome": "Avenida do Povo",
+    "camada_overture": "buildings",
+    "subtipo": "outbuilding",
+    "classe": "roof",
+    "altura": null,
+    "pavimentos": null
+   },
+   "osm_relacionados": [],
+   "geometria": "poligono",
+   "contorno": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -45.5685633,
+       -23.0313781
+      ],
+      [
+       -45.5686385,
+       -23.0314735
+      ],
+      [
+       -45.5666483,
+       -23.0327866
+      ],
+      [
+       -45.5665711,
+       -23.0326816
+      ],
+      [
+       -45.5664985,
+       -23.0325827
+      ],
+      [
+       -45.5684941,
+       -23.0312843
+      ],
+      [
+       -45.5685633,
+       -23.0313781
+      ]
+     ]
+    ]
+   },
+   "dimensoes": {
+    "area_m2": 6624.2,
+    "comprimento_m": 250.5,
+    "largura_m": 27.3,
+    "eixo_azimute": 125.2
+   },
+   "coordenadas": {
+    "lat": -23.0320388,
+    "lon": -45.5675591,
+    "altitude_terreno_m": 580.8,
+    "local_x_m": -1195.07,
+    "local_y_m": -591.25
+   },
+   "endereco": {
+    "vias_osm_proximas": [
+     {
+      "via": "Avenida Professor Walter Thaumaturgo",
+      "classe": "secondary",
+      "distancia_m": 0.2
+     },
+     {
+      "via": "Rua Pedro Perelli",
+      "classe": "residential",
+      "distancia_m": 62.4
+     }
+    ],
+    "bairro": "Centro",
+    "subdistrito": "1º Subdistrito",
+    "microbairro": null
+   },
+   "registros_poi": [],
+   "referencia_fotografica": [],
+   "evidencias": [
+    "OSM w473910486 'Avenida do Povo' (building=roof, 250×27 m) ao longo da Av. Prof. Walter Thaumaturgo."
+   ],
+   "pendencias": [
+    "Sem foto: enviar fotos para modelagem fiel da cobertura."
+   ],
+   "partes_estimadas": [
+    "estrutura da cobertura (sem referência fotográfica)"
+   ],
+   "fidelidade_planejada": "baixa",
+   "modelo": {
+    "arquivo": "models/avenida-do-povo.glb"
+   }
+  }
+ ],
+ "torres_alto_sao_pedro": {
+  "torres": [
+   {
+    "id": "torre-n8907256655",
+    "osm": {
+     "tipo": "node",
+     "id": 8907256655,
+     "versao": 3,
+     "url": "https://www.openstreetmap.org/node/8907256655",
+     "classe": "communication_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0360405,
+     "lon": -45.5458808,
+     "altitude_terreno_m": 671.0,
+     "local_x_m": 1026.96,
+     "local_y_m": -1034.41
+    },
+    "altura_osm": null,
+    "emissora": "TV Vanguarda (Globo)",
+    "confianca_emissora": "alta",
+    "motivo": "torre junto ao lote OSM 'TV Vanguarda'; foto do usuário"
+   },
+   {
+    "id": "torre-n8907264917",
+    "osm": {
+     "tipo": "node",
+     "id": 8907264917,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/node/8907264917",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0370407,
+     "lon": -45.5489517,
+     "altitude_terreno_m": 639.2,
+     "local_x_m": 712.19,
+     "local_y_m": -1145.18
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": []
+   },
+   {
+    "id": "torre-n7778053149",
+    "osm": {
+     "tipo": "node",
+     "id": 7778053149,
+     "versao": 2,
+     "url": "https://www.openstreetmap.org/node/7778053149",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0363137,
+     "lon": -45.5451086,
+     "altitude_terreno_m": 677.0,
+     "local_x_m": 1106.1,
+     "local_y_m": -1064.66
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": [
+     {
+      "site": "Rádio Metropolitana",
+      "distancia_m": 25.1,
+      "fonte": "registro POI (R. José Giglio, 125)"
+     }
+    ]
+   },
+   {
+    "id": "torre-n8907248547",
+    "osm": {
+     "tipo": "node",
+     "id": 8907248547,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/node/8907248547",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0375621,
+     "lon": -45.5450073,
+     "altitude_terreno_m": 676.3,
+     "local_x_m": 1116.48,
+     "local_y_m": -1202.92
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": []
+   },
+   {
+    "id": "torre-n7778053147",
+    "osm": {
+     "tipo": "node",
+     "id": 7778053147,
+     "versao": 2,
+     "url": "https://www.openstreetmap.org/node/7778053147",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0363141,
+     "lon": -45.5449688,
+     "altitude_terreno_m": 677.5,
+     "local_x_m": 1120.43,
+     "local_y_m": -1064.71
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": [
+     {
+      "site": "Rádio Metropolitana",
+      "distancia_m": 15.5,
+      "fonte": "registro POI (R. José Giglio, 125)"
+     },
+     {
+      "site": "Rádio Cacique Taubaté",
+      "distancia_m": 38.4,
+      "fonte": "https://www.openstreetmap.org/way/991810386"
+     }
+    ]
+   },
+   {
+    "id": "torre-n8907263120",
+    "osm": {
+     "tipo": "node",
+     "id": 8907263120,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/node/8907263120",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.040921,
+     "lon": -45.5446372,
+     "altitude_terreno_m": 652.4,
+     "local_x_m": 1154.4,
+     "local_y_m": -1574.9
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": []
+   },
+   {
+    "id": "torre-n7778053148",
+    "osm": {
+     "tipo": "node",
+     "id": 7778053148,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/node/7778053148",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0361442,
+     "lon": -45.5444305,
+     "altitude_terreno_m": 676.4,
+     "local_x_m": 1175.61,
+     "local_y_m": -1045.89
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": [
+     {
+      "site": "Rádio Cacique Taubaté",
+      "distancia_m": 9.1,
+      "fonte": "https://www.openstreetmap.org/way/991810386"
+     }
+    ]
+   },
+   {
+    "id": "torre-n2239053752",
+    "osm": {
+     "tipo": "node",
+     "id": 2239053752,
+     "versao": 5,
+     "url": "https://www.openstreetmap.org/node/2239053752",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0365404,
+     "lon": -45.5443686,
+     "altitude_terreno_m": 680.3,
+     "local_x_m": 1181.95,
+     "local_y_m": -1089.77
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": [
+     {
+      "site": "Rádio Cacique Taubaté",
+      "distancia_m": 41.7,
+      "fonte": "https://www.openstreetmap.org/way/991810386"
+     }
+    ]
+   },
+   {
+    "id": "torre-n7778053151",
+    "osm": {
+     "tipo": "node",
+     "id": 7778053151,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/node/7778053151",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0370367,
+     "lon": -45.5442999,
+     "altitude_terreno_m": 681.9,
+     "local_x_m": 1188.99,
+     "local_y_m": -1144.73
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": []
+   },
+   {
+    "id": "torre-n7778053146",
+    "osm": {
+     "tipo": "node",
+     "id": 7778053146,
+     "versao": 2,
+     "url": "https://www.openstreetmap.org/node/7778053146",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0360654,
+     "lon": -45.5441888,
+     "altitude_terreno_m": 675.3,
+     "local_x_m": 1200.38,
+     "local_y_m": -1037.17
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": [
+     {
+      "site": "Rádio Cacique Taubaté",
+      "distancia_m": 35.3,
+      "fonte": "https://www.openstreetmap.org/way/991810386"
+     }
+    ]
+   },
+   {
+    "id": "torre-n8907256654",
+    "osm": {
+     "tipo": "node",
+     "id": 8907256654,
+     "versao": 1,
+     "url": "https://www.openstreetmap.org/node/8907256654",
+     "classe": "mobile_phone_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0354139,
+     "lon": -45.5441694,
+     "altitude_terreno_m": 665.1,
+     "local_x_m": 1202.38,
+     "local_y_m": -965.02
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": []
+   },
+   {
+    "id": "torre-n7778053150",
+    "osm": {
+     "tipo": "node",
+     "id": 7778053150,
+     "versao": 2,
+     "url": "https://www.openstreetmap.org/node/7778053150",
+     "classe": "communication_tower"
+    },
+    "coordenadas": {
+     "lat": -23.0364324,
+     "lon": -45.5439908,
+     "altitude_terreno_m": 678.8,
+     "local_x_m": 1220.68,
+     "local_y_m": -1077.81
+    },
+    "altura_osm": null,
+    "emissora": "não identificada",
+    "confianca_emissora": "—",
+    "candidatos_por_proximidade": []
+   }
+  ],
+  "emissoras_pendentes": [
+   {
+    "emissora": "SBT",
+    "motivo": "nenhum objeto OSM ou registro POI com o nome no Alto São Pedro"
+   },
+   {
+    "emissora": "TV Band Vale",
+    "motivo": "único registro encontrado é o escritório no Taubaté Shopping (Av. Charles Schnneider, 1700), não a torre"
+   }
+  ],
+  "observacao": "Posições = nós OSM de torre de comunicação. Altura sem tag no OSM: estimada no modelo."
+ }
+}
