@@ -17,6 +17,23 @@ A cena é estática: não há pessoas nem veículos em movimento.
 Os documentos de apoio são:
 - [`docs/identificacao-geografica.md`](docs/identificacao-geografica.md): a localização de cada referência, com objeto OSM, coordenadas, evidências e grau de confiança.
 - [`docs/metodologia.md`](docs/metodologia.md): como tudo foi produzido, o que é estimado, LOD, otimização e orçamento de desempenho.
+- [`docs/caminhada.md`](docs/caminhada.md): o jogo **Caminhada Center Vale**.
+
+## Jogo: Caminhada Center Vale
+
+`web/caminhada.html` é um jogo de simulação em 3D de uma caminhada de 50 km, do **Jardim Gurilândia** (Taubaté) ao **Center Vale Shopping** (São José dos Campos).
+- O percurso passa pelo Taubaté Shopping, por Quiririm, pelo Centro de Caçapava, pela Fábrica da Nestlé, pelo Distrito Industrial de São José dos Campos e pela Havan São José dos Campos.
+- O mundo da rota é real: vias, edifícios e relevo vêm do OSM e do Copernicus.
+- Há duas cerimônias: a de abertura, antes da largada, e a de encerramento, depois da chegada.
+- O jogador pode administrar o evento no **Painel do Dono**:
+  - inscrições gratuitas só para moradores de Taubaté;
+  - datas e horário;
+  - velocidade do tempo;
+  - água, alimento e medicação;
+  - ônibus de apoio e de volta para Taubaté.
+- Ou pode caminhar como **Caminhante**: inscrição, treinos, mochila, 50 km em 3ª pessoa, passaporte e certificado.
+
+O jogo é uma simulação sem vínculo com as empresas e os locais citados. O "site de inscrição" é simulado e não envia dados. Veja [`docs/caminhada.md`](docs/caminhada.md).
 
 ## Como rodar
 
@@ -88,6 +105,8 @@ tools/                 pipeline de dados (Python)
   dem.py                 relevo Copernicus + filtro DSM→DTM
   landmarks_spec.py      roteiro de identificação de cada referência
   build_landmarks.py     cadastro georreferenciado + relatório de identificação
+  caminhada_spec.py      roteiro do jogo Caminhada Center Vale (pontos e evidências)
+  build_caminhada.py     rota, corredor, tiles e relevo do jogo
   build_world.py         terreno, horizonte e pacotes regionais do entorno
   build_ground.py        textura do chão distante (4 m/px)
   build_night.py         luzes noturnas do chão
@@ -99,8 +118,9 @@ blender/               modelagem dos monumentos (bpy)
   monumentos/*.py        um script por monumento
   build_models.py        gera e exporta os glTF (LOD0/LOD1)
 data/                  cadastro (landmarks.json/.geojson) e evidências; data/raw não é versionado
-docs/                  identificação geográfica e metodologia
+docs/                  identificação geográfica, metodologia e o jogo da caminhada
 web/                   aplicação (Vite + Three.js + CesiumJS)
+  caminhada.html         jogo Caminhada Center Vale (src/caminhada/, public/caminhada/)
   src/main.js            inicialização, interface, troca de modos
   src/three/             cena 3D: céu, terreno, edifícios, vegetação, monumentos, rótulos
   src/world/             streaming do entorno + Web Worker

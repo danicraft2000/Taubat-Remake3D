@@ -13,7 +13,10 @@ Por que Overture e não Overpass?
 
 Uso:
   python tools/overture_extract.py --theme buildings --type building \
-      --bbox -45.72,-23.16,-45.40,-22.88 --out data/raw/buildings.ndjson
+      --bbox=-45.72,-23.16,-45.40,-22.88 --out data/raw/buildings.ndjson
+
+Com --clip arquivo.geojson (polígono em lon/lat) só ficam as feições que tocam o polígono
+(ex.: o corredor da rota da caminhada, em vez da caixa inteira).
 """
 import argparse
 import concurrent.futures as cf
@@ -26,8 +29,8 @@ import time
 
 import pyarrow.parquet as pq
 import requests
-from shapely import wkb
-from shapely.geometry import mapping
+from shapely import wkb, prepared
+from shapely.geometry import mapping, shape
 
 BUCKET = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com"
 DEFAULT_RELEASE = "2026-11-18.0"
@@ -174,7 +177,7 @@ def to_jsonable(v):
     return v
 
 
-def process_file(key, size, bbox, stats):
+def process_file(key, size, bbox, stats, clip=None):
     url = f"{BUCKET}/{key}"
     f = RangeFile(url, size)
     pf = pq.ParquetFile(f)
@@ -192,6 +195,8 @@ def process_file(key, size, bbox, stats):
             if bb and (bb["xmax"] < xmin or bb["xmin"] > xmax or bb["ymax"] < ymin or bb["ymin"] > ymax):
                 continue
             geom = wkb.loads(row.pop("geometry"))
+            if clip is not None and not clip.intersects(geom):
+                continue
             row.pop("bbox", None)
             feats.append({"type": "Feature", "geometry": mapping(geom), "properties": to_jsonable(row)})
     return feats
@@ -205,14 +210,20 @@ def main():
     ap.add_argument("--bbox", required=True, help="xmin,ymin,xmax,ymax (lon/lat)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--clip", help="GeoJSON (lon/lat) com o polígono de recorte (opcional)")
     a = ap.parse_args()
     bbox = [float(x) for x in a.bbox.split(",")]
+    clip = None
+    if a.clip:
+        gj = json.load(open(a.clip))
+        g = gj["features"][0]["geometry"] if gj.get("type") == "FeatureCollection" else gj.get("geometry", gj)
+        clip = prepared.prep(shape(g))
     files = list_files(a.release, a.theme, a.type)
     print(f"{a.theme}/{a.type}: {len(files)} arquivos", file=sys.stderr)
     stats = {"files": 0, "rowgroups": 0}
     n = 0
     with open(a.out, "w") as out, cf.ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(process_file, k, s, bbox, stats): k for k, s in files}
+        futs = {ex.submit(process_file, k, s, bbox, stats, clip): k for k, s in files}
         for fut in cf.as_completed(futs):
             for feat in fut.result():
                 out.write(json.dumps(feat, ensure_ascii=False) + "\n")
@@ -220,7 +231,7 @@ def main():
             if stats["files"] % 20 == 0:
                 print(f"  {stats['files']}/{len(files)} arquivos, {stats['rowgroups']} row groups, {n} feições",
                       file=sys.stderr)
-    meta = {"release": a.release, "theme": a.theme, "type": a.type, "bbox": bbox, "features": n,
+    meta = {"release": a.release, "theme": a.theme, "type": a.type, "bbox": bbox, "clip": a.clip, "features": n,
             "source": f"{BUCKET}/release/{a.release}/theme={a.theme}/type={a.type}/"}
     with open(a.out + ".meta.json", "w") as m:
         json.dump(meta, m, indent=2)

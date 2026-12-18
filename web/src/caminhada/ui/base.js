@@ -1,0 +1,88 @@
+// Utilidades da interface: criação de elementos, números em português, avisos (toasts) e janelas.
+export function h(tag, attrs = null, ...kids) {
+  const [name, ...cls] = tag.split('.');
+  const el = document.createElement(name || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className += (el.className ? ' ' : '') + v;
+      else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+      else if (k === 'html') el.innerHTML = v;
+      else if (k in el && typeof v !== 'string') el[k] = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  for (const k of kids.flat(Infinity)) {
+    if (k == null || k === false) continue;
+    el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  }
+  return el;
+}
+
+export const nf = (n, d = 0) => (n == null || !isFinite(n) ? '—' : Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }));
+export const pct = (x, d = 0) => `${nf(x * 100, d)}%`;
+export const kmTxt = (s, d = 1) => `km ${nf(s / 1000, d)}`;
+export const peito = (n) => String(n ?? 0).padStart(4, '0');
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// ícones de status (sempre com texto ao lado: a cor nunca é a única pista)
+export const ICONE = { info: 'ℹ', bom: '✓', aviso: '!', critico: '✕' };
+export const ROTULO = { info: 'Info', bom: 'Ok', aviso: 'Atenção', critico: 'Crítico' };
+
+export class Avisos {
+  constructor(root) {
+    this.el = h('div.toasts', { role: 'status', 'aria-live': 'polite' });
+    root.append(this.el);
+    this.ultimo = new Map();
+  }
+  mostrar(txt, tipo = 'info', dur = 4200) {
+    // evita repetir a mesma mensagem em sequência
+    const now = performance.now();
+    if (this.ultimo.get(txt) > now - 2500) return;
+    this.ultimo.set(txt, now);
+    const t = h(`div.toast.${tipo}`, null, h('span.ico', { 'aria-hidden': 'true' }, ICONE[tipo] || 'ℹ'), h('span.sr', null, `${ROTULO[tipo] || 'Info'}: `), h('span', null, txt));
+    this.el.prepend(t);
+    while (this.el.children.length > 5) this.el.lastChild.remove();
+    setTimeout(() => { t.classList.add('sai'); setTimeout(() => t.remove(), 400); }, dur);
+  }
+}
+
+// janela modal simples; devolve {el, body, fechar}
+export function modal(root, { titulo, classe = '', fechavel = true, onFechar = null } = {}) {
+  const fundo = h('div.modal-fundo');
+  const body = h('div.modal-corpo');
+  const fechar = () => { fundo.remove(); document.removeEventListener('keydown', onKey); onFechar && onFechar(); };
+  // Esc fecha só a janela de cima
+  const onKey = (e) => {
+    if (e.key !== 'Escape' || !fechavel) return;
+    const todos = root.querySelectorAll('.modal-fundo');
+    if (todos[todos.length - 1] === fundo) { e.stopImmediatePropagation(); fechar(); }
+  };
+  const box = h(`div.modal.${classe}`.replace(/\.$/, ''), { role: 'dialog', 'aria-modal': 'true', 'aria-label': titulo || 'Janela' },
+    titulo || fechavel ? h('div.modal-topo', null, titulo ? h('h2', null, titulo) : null,
+      fechavel ? h('button.fechar', { onclick: fechar, 'aria-label': 'Fechar', title: 'Fechar (Esc)' }, '×') : null) : null,
+    body);
+  fundo.append(box);
+  if (fechavel) fundo.addEventListener('mousedown', (e) => { if (e.target === fundo) fechar(); });
+  document.addEventListener('keydown', onKey);
+  root.append(fundo);
+  return { el: box, body, fechar };
+}
+
+// campo rotulado
+export function campo(rotulo, input, dica = '', erro = '') {
+  const id = input.id || `f${Math.random().toString(36).slice(2, 8)}`;
+  input.id = id;
+  return h('div.campo', null, h('label', { for: id }, rotulo), input, dica ? h('small.dica', null, dica) : null, h('small.erro', { 'aria-live': 'polite' }, erro));
+}
+
+// download de texto (CSV) ou canvas (PNG)
+export function baixar(nome, conteudo, tipo = 'text/csv;charset=utf-8') {
+  const blob = conteudo instanceof Blob ? conteudo : new Blob([conteudo], { type: tipo });
+  const a = h('a', { href: URL.createObjectURL(blob), download: nome });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}

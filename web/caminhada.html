@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caminhada Center Vale — jogo 3D (Jardim Gurilândia → Center Vale Shopping)</title>
+  <meta name="description" content="Jogo 3D de simulação: administre e participe de uma caminhada longa de 50 km pela rota real entre o Jardim Gurilândia (Taubaté) e o Center Vale Shopping (São José dos Campos)." />
+</head>
+<body>
+  <div id="app">
+    <div id="view3d"></div>
+    <div id="ui"></div>
+    <div id="loading" role="status" aria-live="polite">
+      <div class="logo"><span class="sol"></span><strong>Caminhada Center Vale</strong><small>Jardim Gurilândia → Center Vale Shopping · 50 km</small></div>
+      <div class="bar"><i></i></div>
+      <p>Carregando a rota…</p>
+    </div>
+  </div>
+  <script type="module" src="/src/caminhada/main.js"></script>
+</body>
+</html>

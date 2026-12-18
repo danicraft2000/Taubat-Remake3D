@@ -27,6 +27,11 @@ select { background: #1c222a; border: 1px solid rgba(255,255,255,0.2); border-ra
 .modes { background: var(--bg); padding: 5px; border-radius: 10px; display: flex; gap: 4px; }
 .modes button { border: none; background: transparent; padding: 6px 14px; border-radius: 7px; }
 .modes button.on { background: var(--accent); color: #1a1205; font-weight: 600; }
+.top-actions { display: flex; gap: 8px; align-items: stretch; }
+.game-link { background: var(--bg); padding: 6px 14px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; color: var(--fg); text-decoration: none; border: 1px solid rgba(242,165,65,0.45); }
+.game-link strong { font-size: 14px; color: var(--accent); }
+.game-link span { font-size: 11px; color: var(--muted); }
+.game-link:hover, .game-link:focus-visible { background: rgba(242,165,65,0.16); }
 
 #panel { position: absolute; top: 76px; left: 10px; width: 290px; max-height: calc(100% - 150px); background: var(--bg); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
 #panel.collapsed #list, #panel.collapsed .legend, #panel.collapsed #search { display: none; }
@@ -88,6 +93,8 @@ kbd { background: #2a313b; border-radius: 4px; padding: 0 5px; margin: 0 1px; fo
   #minimap { display: none; }
   #controls { max-width: calc(100% - 20px); }
   .brand span { display: none; }
+  .game-link span { display: none; }
+  .top-actions { flex-direction: column; align-items: flex-end; }
 }
 #info .muted, .muted { color: var(--muted); }
 #info .actions button { background: rgba(242,165,65,0.2); border-color: rgba(242,165,65,0.6); }
