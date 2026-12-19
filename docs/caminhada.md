@@ -145,19 +145,31 @@ web/src/caminhada/
   cerimonias.js    programação, telões, legendas, tomadas de câmera, fogos e confete, sons
   relogio.js       relógio do jogo (UTC−3) e velocidades
   estado.js        calendário, fases, inscrições, configuração, histórico (localStorage)
+  armazem.js       localStorage protegido (sem ele o jogo funciona, só não guarda nada)
   inscricoes.js    validação do formulário e geração das inscrições simuladas
   simulacao.js     o dia da caminhada (caminhantes, apoio, vassoura, ônibus de volta, resultados)
   jogador.js       modo Caminhante e certificado
   ui/              barra de cima, rota, acontecimentos, Painel do Dono, telas e gráficos
+web/src/core/binario.js            baixa binários direto (.bin) ou em base64 dentro de JSON (versão artefato)
 web/public/caminhada/
   rota.json        rotas, paradas, arenas, perfil, bairros de Taubaté, índice dos tiles
   tiles/           26 pacotes de tiles de 500 m (mesmo formato do app)
   relevo_corredor.bin, relevo_regional.bin, cobertura_regional.bin   relevo (10 m e 250 m) e cor do chão distante
 tools/caminhada_spec.py    pontos do roteiro, com evidências
 tools/build_caminhada.py   pipeline de dados do jogo
+tools/montar_artefato.py   pasta para publicar como artefato do Claude (web/dist-artefato/)
 ```
 
 Endereço do jogo: `caminhada.html?q=baixa|media|alta` força a qualidade e `?intro=0` pula a tela inicial.
+
+## Versão artefato (claude.ai)
+
+```bash
+cd web && npm run build && cd ..
+python tools/montar_artefato.py    # web/dist-artefato/: index.html + só os arquivos que o jogo usa
+```
+
+A hospedagem de artefatos só serve tipos de texto e imagem, então o script converte os `.bin` em JSON com base64 e cada glTF + `.bin` em um GLB em base64 (`src/core/binario.js` decodifica). O jogo roda num iframe com sandbox lá: as confirmações usam janelas da própria página (o `confirm()` do navegador é bloqueado), “Exportar CSV” abre o texto para copiar e o certificado oferece “Copiar imagem” (downloads também são bloqueados). Fora de um iframe tudo funciona como antes.
 
 ## Regenerar os dados
 

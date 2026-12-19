@@ -13,7 +13,8 @@ import { Visual } from './visual.js';
 import { Cerimonias, Som } from './cerimonias.js';
 import { Jogador } from './jogador.js';
 import { horasDoDia, diaDoAno, fmtTempo, fmtDataHora, fmtDur } from './relogio.js';
-import { Avisos } from './ui/base.js';
+import { h, Avisos, confirmar } from './ui/base.js';
+import { lerLocal, gravarLocal } from './armazem.js';
 import { Painel } from './ui/painel.js';
 import { Hud } from './ui/hud.js';
 import { telaAbertura, menuCaminhante, telaCertificado, telaAjuda } from './ui/telas.js';
@@ -26,7 +27,7 @@ const DEG = 180 / Math.PI;
 
 async function main() {
   const params = new URLSearchParams(location.search);
-  let quality = resolveQuality(params.get('q') || localStorage.getItem('caminhadaCV.q') || 'auto');
+  let quality = resolveQuality(params.get('q') || lerLocal('caminhadaCV.q') || 'auto');
   progress(0.02, 'Carregando a rota…');
   const dados = await carregarDados();
   const cena = new Cena($('view3d'), { dados, quality });
@@ -133,15 +134,16 @@ async function main() {
     },
     abrirCaminhante() { menuCaminhante(ui, app); },
     certificado() { telaCertificado(ui, app); },
-    ajuda() { telaAjuda(ui); },
+    ajuda() { telaAjuda(ui, dados.rj.atribuicao); },
     confirmarDesistir() {
-      if (confirm('Desistir da caminhada? O ônibus de apoio leva você até a chegada (sem tempo no ranking).')) jogador.desistir();
+      confirmar(ui, 'O ônibus de apoio leva você até a chegada, sem tempo no ranking.',
+        { titulo: 'Desistir da caminhada?', sim: 'Desistir', nao: 'Continuar caminhando', perigo: true }).then((ok) => { if (ok) jogador.desistir(); });
     },
     camS() { return camS; },
     trocarQualidade() {
       const ord = ['baixa', 'media', 'alta'];
       const q = resolveQuality(ord[(ord.indexOf(cena.quality.name) + 1) % 3]);
-      localStorage.setItem('caminhadaCV.q', q.name);
+      gravarLocal('caminhadaCV.q', q.name);
       cena.applyQuality(q);
       mult.setQuality(q);
       avisar(`Qualidade gráfica: ${q.name}.`, 'info');
@@ -156,6 +158,8 @@ async function main() {
     onPainel() {},
   };
   const hud = new Hud(ui, app);
+  // crédito dos dados do mapa (OpenStreetMap e demais fontes pedem atribuição visível); texto completo na Ajuda
+  ui.append(h('div.creditos', { title: dados.rj.atribuicao }, '© colaboradores do OpenStreetMap · Overture Maps · Google Open Buildings · Microsoft Buildings · Copernicus DEM'));
   const painel = new Painel(ui, app);
   app.painel = painel;
   jogador.onDesistir = () => app.confirmarDesistir();

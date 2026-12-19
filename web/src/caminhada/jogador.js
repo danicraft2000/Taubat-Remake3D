@@ -572,6 +572,7 @@ export class Jogador {
     this.autoAndar = true;
     window.addEventListener('keydown', (e) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.target instanceof Element && e.target.closest('.modal-fundo')) return;
       if (!this.ativo()) return;
       if (map[e.code]) { this.input[map[e.code]] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); }
       if (e.repeat) return;

@@ -14,6 +14,7 @@ import { makePropKit } from '../three/props.js';
 import { initTerrainShared } from '../three/terrainMaterial.js';
 import { Landmarks } from '../three/landmarks.js';
 import { MundoCorredor } from './mundo.js';
+import { baixarBinario } from '../core/binario.js';
 
 export const DEG = Math.PI / 180;
 export const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
@@ -107,7 +108,7 @@ export class Cena {
     const d = this.dados;
     const [tex, cob, lm] = await Promise.all([
       this.loadTextures((f) => onProgress(0.3 * f)),
-      fetch(`caminhada/${d.rj.regional.cobertura.arquivo}`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+      baixarBinario(`caminhada/${d.rj.regional.cobertura.arquivo}`).catch(() => null),
       fetch('data/landmarks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     this.sky = new SkySystem(this.renderer, this.scene);

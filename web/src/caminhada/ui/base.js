@@ -78,6 +78,43 @@ export function campo(rotulo, input, dica = '', erro = '') {
   return h('div.campo', null, h('label', { for: id }, rotulo), input, dica ? h('small.dica', null, dica) : null, h('small.erro', { 'aria-live': 'polite' }, erro));
 }
 
+// Dentro de um quadro com sandbox (ex.: o jogo publicado como artefato) o navegador pode bloquear downloads
+// e confirm(): aí o jogo usa as janelas abaixo no lugar deles.
+export const emQuadro = (() => { try { return window.self !== window.top; } catch { return true; } })();
+
+// pergunta de confirmação dentro da página (no lugar de confirm()); devolve Promise<boolean>
+export function confirmar(root, texto, { titulo = 'Confirmar', sim = 'Confirmar', nao = 'Voltar', perigo = false } = {}) {
+  return new Promise((resolve) => {
+    let ok = false;
+    const m = modal(root, { classe: 'confirmar', titulo, onFechar: () => resolve(ok) });
+    const bNao = h('button.btn', { onclick: () => m.fechar() }, nao);
+    const bSim = h(`button.btn.${perigo ? 'perigo' : 'prim'}`, { onclick: () => { ok = true; m.fechar(); } }, sim);
+    m.body.append(h('p', null, texto), h('div.acoes.fim', null, bNao, bSim));
+    (perigo ? bNao : bSim).focus(); // ação destrutiva: o Enter sem querer não apaga nada
+  });
+}
+
+// copia texto para a área de transferência; false se o navegador recusar
+export async function copiarTexto(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch { return false; }
+}
+
+// janela com um texto pronto para copiar (no lugar de um download bloqueado)
+export function telaCopiar(root, { titulo, texto, nota = '', avisar = null }) {
+  const m = modal(root, { classe: 'copiar', titulo });
+  const area = h('textarea.copiar-texto', { readOnly: true, rows: 12, spellcheck: false, 'aria-label': titulo }, texto);
+  const bt = h('button.btn.prim', { onclick: async () => {
+    if (await copiarTexto(texto)) { avisar?.('Copiado! Cole numa planilha ou num editor de texto.', 'bom'); return; }
+    area.focus();
+    area.select();
+    avisar?.('O navegador não deixou copiar sozinho: o texto ficou selecionado, use Ctrl+C.', 'aviso');
+  } }, 'Copiar');
+  if (nota) m.body.append(h('p.nota', null, nota));
+  m.body.append(area, h('div.acoes', null, bt));
+  bt.focus();
+  return m;
+}
+
 // download de texto (CSV) ou canvas (PNG)
 export function baixar(nome, conteudo, tipo = 'text/csv;charset=utf-8') {
   const blob = conteudo instanceof Blob ? conteudo : new Blob([conteudo], { type: tipo });

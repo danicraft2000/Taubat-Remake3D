@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { baixarBinario } from '../core/binario.js';
 
 // Plugin do GLTFLoader: uma única textura (GPU) por imagem, reaproveitada por todos os modelos.
 class SharedTextures {
@@ -85,7 +86,10 @@ export class Landmarks {
   }
 
   async load(file) {
-    const gltf = await this.loader.loadAsync(file);
+    // .glb.json: o GLB em base64 dentro de um JSON (hospedagens que só servem texto); texturas continuam externas
+    const gltf = /\.json$/i.test(file)
+      ? await this.loader.parseAsync(await baixarBinario(file), file.slice(0, file.lastIndexOf('/') + 1))
+      : await this.loader.loadAsync(file);
     return this.prepare(gltf.scene);
   }
 

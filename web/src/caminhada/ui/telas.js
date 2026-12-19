@@ -1,6 +1,6 @@
 // Telas: abertura (escolha do papel e aviso de simulação), site de inscrição simulado (só moradores de
 // Taubaté), menu do caminhante (inscrição, treinos, mochila, checklist), certificado e ajuda.
-import { h, nf, pct, peito, campo, modal, baixar } from './base.js';
+import { h, nf, pct, peito, campo, modal, baixar, emQuadro } from './base.js';
 import { validarFormulario, CEP_TAUBATE } from '../inscricoes.js';
 import { fmtDataHora, fmtDataLonga, fmtDur, fmtHora } from '../relogio.js';
 import { tLargada, tConcentracao, tLimite } from '../estado.js';
@@ -180,14 +180,27 @@ export function telaCertificado(root, app) {
   }
   const m = modal(root, { classe: 'certificado', titulo: 'Certificado de conclusão' });
   const cv = desenharCertificado(cert, app.dados.rota.paradas.filter((p) => p.tipo === 'parada'));
-  cv.className = 'cert-canvas';
-  m.body.append(cv, h('div.acoes', null, h('button.btn.prim', { onclick: () => cv.toBlob((b) => baixar(`certificado-caminhada-center-vale-${peito(cert.peito)}.png`, b)) }, 'Baixar PNG'),
+  // como imagem PNG: o botão direito (ou o toque longo no celular) salva ou copia em qualquer navegador
+  const img = h('img.cert-canvas', { src: cv.toDataURL('image/png'), alt: `Certificado de conclusão da Caminhada Center Vale, nº de peito ${peito(cert.peito)}` });
+  const png = () => new Promise((r) => cv.toBlob(r, 'image/png'));
+  const copiar = async () => { // no quadro (artefato) o download é bloqueado: copia a imagem
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]);
+      app.avisar('Certificado copiado como imagem.', 'bom');
+    } catch {
+      app.avisar('O navegador não deixou copiar: clique com o botão direito no certificado (ou toque e segure) e salve a imagem.', 'aviso');
+    }
+  };
+  m.body.append(img, h('div.acoes', null,
+    emQuadro ? h('button.btn.prim', { onclick: copiar }, 'Copiar imagem')
+      : h('button.btn.prim', { onclick: async () => baixar(`certificado-caminhada-center-vale-${peito(cert.peito)}.png`, await png()) }, 'Baixar PNG'),
     app.jogador.cw?.estado === 'chegou' ? h('button.btn', { onclick: () => { app.jogador.embarcar(); m.fechar(); } }, 'Ir para o ônibus de volta') : null));
+  if (emQuadro) m.body.append(h('p.nota', null, 'Para salvar o arquivo: botão direito no certificado → “Salvar imagem como…” (no celular, toque e segure).'));
   return m;
 }
 
 // ------------------------------------------------------------------ ajuda
-export function telaAjuda(root) {
+export function telaAjuda(root, atribuicao = '') {
   const m = modal(root, { classe: 'ajuda', titulo: 'Como jogar' });
   const k = (t) => h('kbd', null, t);
   m.body.append(
@@ -202,6 +215,8 @@ export function telaAjuda(root) {
       h('li', null, k('1'), ' água · ', k('2'), ' isotônico · ', k('3'), ' fruta · ', k('4'), ' barra · ', k('5'), ' curativo · ', k('6'), ' medicação'),
       h('li', null, k('E'), ' parar na próxima tenda (água, alimento ou medicação) · ', k('R'), ' descansar numa parada · ', k('T'), ' assistente automático · ', k('G'), ' desistir (ônibus de apoio)')),
     h('p', null, 'Hidratação cai com o tempo e o calor; energia cai com a distância e o ritmo; saúde cai se faltar água ou comida, com bolhas, sol forte sem boné e protetor, ou sem a medicação de uso contínuo no horário. Saúde zerada: o ônibus de apoio leva você até a chegada.'),
+    h('h3', null, 'Dados do mapa'),
+    h('p', null, `Ruas, prédios, uso do solo e relevo: ${atribuicao || '© colaboradores do OpenStreetMap'}.`),
     h('p.aviso-legal', null, AVISO),
   );
   return m;

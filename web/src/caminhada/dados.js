@@ -1,6 +1,7 @@
 // Dados da Caminhada Center Vale: rota real (polilinha com distância acumulada, altitude e vias), paradas,
 // relevo do corredor (grade de 10 m por tile de 500 m) e regional (250 m, serras no horizonte).
 // Sem dependência de WebGL: o mesmo código roda no worker que gera prédios e pinta o chão.
+import { baixarBinario } from '../core/binario.js';
 
 export class Rota {
   constructor(r) {
@@ -208,8 +209,8 @@ export async function carregarDados(base = 'caminhada/') {
   const ok = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r; };
   const rj = await (await ok(`${base}rota.json`)).json();
   const [corr, reg, man] = await Promise.all([
-    ok(`${base}${rj.tiles.relevo.arquivo}`).then((r) => r.arrayBuffer()),
-    ok(`${base}${rj.regional.arquivo}`).then((r) => r.arrayBuffer()),
+    baixarBinario(`${base}${rj.tiles.relevo.arquivo}`),
+    baixarBinario(`${base}${rj.regional.arquivo}`),
     ok('world/manifest.json').then((r) => r.json()),
   ]);
   const terreno = Terreno.criar(rj, corr, reg);

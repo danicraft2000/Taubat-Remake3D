@@ -2,6 +2,7 @@
 // inscrições (simuladas + a do jogador), dados do caminhante e o registro de acontecimentos.
 import { Relogio, deLocal, partes, fmtDataHora } from './relogio.js';
 import { candidato, esperadas, instante, DIVULGACAO, BASE_PROCURA } from './inscricoes.js';
+import { apagarLocal } from './armazem.js';
 
 export const CHAVE = 'caminhadaCenterVale.v1';
 const MIN = 60e3, H = 3600e3, D = 24 * H;
@@ -149,7 +150,7 @@ export class Estado {
   }
 
   apagarTudo() {
-    localStorage.removeItem(CHAVE);
+    apagarLocal(CHAVE);
     this.d = this.novo(Date.now());
     this.relogio = new Relogio(this.d.relogio.t, this.d.relogio.vel);
     this.indexar();

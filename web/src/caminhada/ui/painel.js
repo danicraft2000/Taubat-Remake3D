@@ -2,7 +2,7 @@
 // busca, filtros, gráficos, cancelamento, CSV), logística (água, alimento, medicação, ônibus de apoio e
 // de volta para Taubaté), programação das duas cerimônias, acompanhamento ao vivo com ranking dos tempos
 // mais rápidos e as regras do evento.
-import { h, nf, pct, peito, campo, baixar, ICONE, ROTULO } from './base.js';
+import { h, nf, pct, peito, campo, baixar, confirmar, telaCopiar, emQuadro, ICONE, ROTULO } from './base.js';
 import { grafico, medidor } from './graficos.js';
 import { fmtDataHora, fmtDataCurta, fmtHora, fmtDur, fmtTempo, paraInputData, paraInputHora, deInput, inicioDoDia, partes } from '../relogio.js';
 import { FASES, tLargada, tConcentracao, tEncerramento, tLimite, tVolta, PROGRAMA_ABERTURA, PROGRAMA_ENCERRAMENTO } from '../estado.js';
@@ -28,6 +28,7 @@ function porTrecho(tr, L) {
 
 export class Painel {
   constructor(root, app) {
+    this.root = root;
     this.app = app;
     this.aba = 'geral';
     this.pag = 0;
@@ -137,8 +138,16 @@ export class Painel {
       h('button.btn', { onclick: () => this.mostrar('aovivo') }, 'Acompanhar ao vivo')));
     el.append(h('h3', null, 'Edições'), h('p.nota', null, `Esta é a ${e.d.edicao || 1}ª edição. Tudo fica salvo neste navegador.`),
       h('div.acoes', null,
-        h('button.btn' + (fase === 'fim' ? '.prim' : ''), { onclick: () => { if (fase === 'fim' || confirm('Criar uma nova edição agora? As inscrições desta edição serão descartadas (os resultados já concluídos ficam no histórico).')) { this.e.novaEdicao(); this.app.avisar('Nova edição criada. Defina o calendário!', 'bom'); this.mostrar('calendario'); } } }, 'Criar nova edição'),
-        h('button.btn.perigo', { onclick: () => { if (confirm('Apagar todo o progresso salvo neste navegador (inscrições, histórico, caminhante)?')) { this.e.apagarTudo(); this.app.avisar('Tudo apagado. Começando do zero.', 'info'); this.render(); } } }, 'Apagar tudo')));
+        h('button.btn' + (fase === 'fim' ? '.prim' : ''), { onclick: async () => {
+          if (fase !== 'fim' && !(await confirmar(this.root, 'As inscrições desta edição serão descartadas. Os resultados já concluídos ficam no histórico.',
+            { titulo: 'Criar uma nova edição agora?', sim: 'Criar nova edição', perigo: true }))) return;
+          this.e.novaEdicao(); this.app.avisar('Nova edição criada. Defina o calendário!', 'bom'); this.mostrar('calendario');
+        } }, 'Criar nova edição'),
+        h('button.btn.perigo', { onclick: async () => {
+          if (!(await confirmar(this.root, 'Inscrições, histórico de edições e o seu caminhante salvos neste navegador serão apagados.',
+            { titulo: 'Apagar todo o progresso?', sim: 'Apagar tudo', perigo: true }))) return;
+          this.e.apagarTudo(); this.app.avisar('Tudo apagado. Começando do zero.', 'info'); this.render();
+        } }, 'Apagar tudo')));
     this.historico(el);
   }
 
@@ -258,7 +267,11 @@ export class Painel {
           h('td', null, fmtDataCurta(r.quando)), h('td.num', null, pct(r.preparo ?? 0)),
           h('td', null, r.status === 'ativa' ? 'Ativa' : `Cancelada${r.canceladaPor === 'dono' ? ' (por você)' : ''}`),
           h('td', null, r.status === 'ativa'
-            ? (e.t < tConcentracao(c) ? h('button.btn-mini.perigo', { onclick: () => { if (confirm(`Cancelar a inscrição nº ${peito(r.peito)} (${r.nome})?`)) { e.cancelar(r.id); desenharTabela(); } } }, 'Cancelar') : null)
+            ? (e.t < tConcentracao(c) ? h('button.btn-mini.perigo', { onclick: async () => {
+              if (!(await confirmar(this.root, `Inscrição nº ${peito(r.peito)}: ${r.nome}. Dá para reativar depois, enquanto houver vaga.`,
+                { titulo: 'Cancelar esta inscrição?', sim: 'Cancelar inscrição', nao: 'Manter', perigo: true }))) return;
+              e.cancelar(r.id); desenharTabela();
+            } }, 'Cancelar') : null)
             : (e.t < tConcentracao(c) && e.vagasRestantes() > 0 ? h('button.btn-mini', { onclick: () => { e.reativar(r.id); desenharTabela(); } }, 'Reativar') : null)))))),
       h('div.paginas', null,
         h('button.btn-mini', { disabled: this.pag <= 0, onclick: () => { this.pag--; desenharTabela(); } }, '‹ Anterior'),
@@ -280,7 +293,13 @@ export class Painel {
     const q = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
     const linhas = this.filtradas().map((r) => [peito(r.peito), r.nome, r.idade, 'Taubaté', r.bairro, fmtDataHora(r.quando), pct(r.preparo ?? 0), r.camiseta, r.medicacao ? 'sim' : 'não',
       r.status, r.canceladaEm ? fmtDataHora(r.canceladaEm) : ''].map(q).join(';'));
-    baixar(`inscricoes-caminhada-center-vale-${paraInputData(this.e.t)}.csv`, '\ufeff' + [cab.join(';'), ...linhas].join('\r\n'));
+    const txt = [cab.join(';'), ...linhas].join('\r\n');
+    if (emQuadro) { // download bloqueado no quadro: mostra o CSV para copiar
+      telaCopiar(this.root, { titulo: 'Exportar inscrições (CSV)', texto: txt, avisar: this.app.avisar,
+        nota: `${nf(linhas.length)} inscrições (filtro atual), separadas por ponto e vírgula. Copie e cole numa planilha.` });
+      return;
+    }
+    baixar(`inscricoes-caminhada-center-vale-${paraInputData(this.e.t)}.csv`, '\ufeff' + txt);
     this.app.avisar(`CSV com ${nf(linhas.length)} inscrições exportado.`, 'bom');
   }
 

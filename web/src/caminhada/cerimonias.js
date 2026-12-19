@@ -7,6 +7,7 @@ import { POSE } from './pessoas.js';
 import { tLargada, tEncerramento, tConcentracao, tFimEncerramento, tVolta } from './estado.js';
 import { fmtHora, fmtTempo, fmtDur, fmtDataCurta } from './relogio.js';
 import { EST } from './simulacao.js';
+import { lerLocal, gravarLocal } from './armazem.js';
 
 const MIN = 60e3, H = 3600e3, D = 24 * H;
 const NOMES = { abertura: 'Cerimônia de abertura', encerramento: 'Cerimônia de encerramento' };
@@ -14,12 +15,12 @@ const km = (s) => (s / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 1,
 
 // ------------------------------------------------------------------ sons sintetizados (sem arquivos)
 export class Som {
-  constructor() { this.ctx = null; this.mudo = localStorage.getItem('caminhadaCV.mudo') === '1'; }
+  constructor() { this.ctx = null; this.mudo = lerLocal('caminhadaCV.mudo') === '1'; }
   unlock() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
     try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { this.ctx = null; }
   }
-  setMudo(m) { this.mudo = m; localStorage.setItem('caminhadaCV.mudo', m ? '1' : '0'); }
+  setMudo(m) { this.mudo = m; gravarLocal('caminhadaCV.mudo', m ? '1' : '0'); }
   ok() { return this.ctx && !this.mudo && this.ctx.state === 'running'; }
   // buzina de largada (dois tons de corneta)
   buzina(dur = 1.6) {
